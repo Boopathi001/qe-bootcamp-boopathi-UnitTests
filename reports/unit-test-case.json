@@ -1,0 +1,2554 @@
+{
+  "email": "rutuja.raut@spurqlabs.com",
+  "projectName": "ShopNest",
+  "folder": "Unit",
+  "sourceMode": "inline",
+  "storyId": [
+    "SHOP-ST-012"
+  ],
+  "testCases": [
+    {
+      "testKey": "24677ed9c54ac100",
+      "ordinal": "TC_0001",
+      "testName": "persists a logged-in order with items, discount and coupon (AC1)",
+      "module": "orders routes / checkout persistence",
+      "description": "checkout persistence > persists a logged-in order with items, discount and coupon (AC1)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.api.test.js",
+        "suitePath": [
+          "checkout persistence"
+        ],
+        "sourceFile": "server/routes/orders.js"
+      },
+      "tags": [
+        "AC1"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "5d2dfc3c1b215b61",
+      "ordinal": "TC_0002",
+      "testName": "does not persist guest checkouts (AC3)",
+      "module": "orders routes / checkout persistence",
+      "description": "checkout persistence > does not persist guest checkouts (AC3)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.api.test.js",
+        "suitePath": [
+          "checkout persistence"
+        ],
+        "sourceFile": "server/routes/orders.js"
+      },
+      "tags": [
+        "AC3"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "91fbbb24e25209a4",
+      "ordinal": "TC_0003",
+      "testName": "treats an invalid token as a guest checkout",
+      "module": "orders routes / checkout persistence",
+      "description": "checkout persistence > treats an invalid token as a guest checkout",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.api.test.js",
+        "suitePath": [
+          "checkout persistence"
+        ],
+        "sourceFile": "server/routes/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "7eafee117bd1ca8d",
+      "ordinal": "TC_0004",
+      "testName": "does not persist when the coupon is invalid",
+      "module": "orders routes / checkout persistence",
+      "description": "checkout persistence > does not persist when the coupon is invalid",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.api.test.js",
+        "suitePath": [
+          "checkout persistence"
+        ],
+        "sourceFile": "server/routes/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "99f6ea57eee6b97a",
+      "ordinal": "TC_0005",
+      "testName": "generates unique order ids for rapid checkouts",
+      "module": "orders routes / checkout persistence",
+      "description": "checkout persistence > generates unique order ids for rapid checkouts",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.api.test.js",
+        "suitePath": [
+          "checkout persistence"
+        ],
+        "sourceFile": "server/routes/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "9d7d2c9ae28d390a",
+      "ordinal": "TC_0006",
+      "testName": "requires authentication",
+      "module": "orders routes / checkout persistence",
+      "description": "GET /api/orders > requires authentication",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.api.test.js",
+        "suitePath": [
+          "GET /api/orders"
+        ],
+        "sourceFile": "server/routes/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "68b436690f1a7920",
+      "ordinal": "TC_0007",
+      "testName": "returns an empty list for a user with no orders (AC4)",
+      "module": "orders routes / checkout persistence",
+      "description": "GET /api/orders > returns an empty list for a user with no orders (AC4)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.api.test.js",
+        "suitePath": [
+          "GET /api/orders"
+        ],
+        "sourceFile": "server/routes/orders.js"
+      },
+      "tags": [
+        "AC4"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "0eb10382af14ed56",
+      "ordinal": "TC_0008",
+      "testName": "lists orders newest-first with summary fields (AC1)",
+      "module": "orders routes / checkout persistence",
+      "description": "GET /api/orders > lists orders newest-first with summary fields (AC1)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.api.test.js",
+        "suitePath": [
+          "GET /api/orders"
+        ],
+        "sourceFile": "server/routes/orders.js"
+      },
+      "tags": [
+        "AC1"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "3b1da8361590f230",
+      "ordinal": "TC_0009",
+      "testName": "only returns the caller's own orders",
+      "module": "orders routes / checkout persistence",
+      "description": "GET /api/orders > only returns the caller's own orders",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.api.test.js",
+        "suitePath": [
+          "GET /api/orders"
+        ],
+        "sourceFile": "server/routes/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "102552e07c3d830f",
+      "ordinal": "TC_0010",
+      "testName": "requires authentication",
+      "module": "orders routes / checkout persistence",
+      "description": "GET /api/orders/:orderId > requires authentication",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.api.test.js",
+        "suitePath": [
+          "GET /api/orders/:orderId"
+        ],
+        "sourceFile": "server/routes/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "3d8deda9dcb57c5c",
+      "ordinal": "TC_0011",
+      "testName": "returns 404 for unknown orders",
+      "module": "orders routes / checkout persistence",
+      "description": "GET /api/orders/:orderId > returns 404 for unknown orders",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.api.test.js",
+        "suitePath": [
+          "GET /api/orders/:orderId"
+        ],
+        "sourceFile": "server/routes/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "1b5bffb491cd8bea",
+      "ordinal": "TC_0012",
+      "testName": "returns 404 (not 403) for another user's order",
+      "module": "orders routes / checkout persistence",
+      "description": "GET /api/orders/:orderId > returns 404 (not 403) for another user's order",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.api.test.js",
+        "suitePath": [
+          "GET /api/orders/:orderId"
+        ],
+        "sourceFile": "server/routes/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "42f46253485870e8",
+      "ordinal": "TC_0013",
+      "testName": "detail total matches the checkout confirmation (AC2)",
+      "module": "orders routes / checkout persistence",
+      "description": "GET /api/orders/:orderId > detail total matches the checkout confirmation (AC2)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.api.test.js",
+        "suitePath": [
+          "GET /api/orders/:orderId"
+        ],
+        "sourceFile": "server/routes/orders.js"
+      },
+      "tags": [
+        "AC2"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "1214e7c0525b1e76",
+      "ordinal": "TC_0014",
+      "testName": "returns discount and normalised coupon (SAVE10 on 2 x 799)",
+      "module": "POST /:sessionId/checkout",
+      "description": "checkout response > returns discount and normalised coupon (SAVE10 on 2 x 799)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.checkout.extra.test.js",
+        "suitePath": [
+          "checkout response"
+        ],
+        "sourceFile": "server/routes/cart.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "ebab1ab5438b03c5",
+      "ordinal": "TC_0015",
+      "testName": "returns discount 0 and null coupon when no coupon is used",
+      "module": "POST /:sessionId/checkout",
+      "description": "checkout response > returns discount 0 and null coupon when no coupon is used",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.checkout.extra.test.js",
+        "suitePath": [
+          "checkout response"
+        ],
+        "sourceFile": "server/routes/cart.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "a5534e6dcf7af614",
+      "ordinal": "TC_0016",
+      "testName": "rejects an empty cart without saving anything",
+      "module": "POST /:sessionId/checkout",
+      "description": "checkout response > rejects an empty cart without saving anything",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.checkout.extra.test.js",
+        "suitePath": [
+          "checkout response"
+        ],
+        "sourceFile": "server/routes/cart.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "dcad973d92681001",
+      "ordinal": "TC_0017",
+      "testName": "empties the cart after a successful checkout so it cannot be re-submitted",
+      "module": "POST /:sessionId/checkout",
+      "description": "checkout response > empties the cart after a successful checkout so it cannot be re-submitted",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.checkout.extra.test.js",
+        "suitePath": [
+          "checkout response"
+        ],
+        "sourceFile": "server/routes/cart.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "7567d817b31e8cfb",
+      "ordinal": "TC_0018",
+      "testName": "stores enriched line items with name, image, price and lineTotal",
+      "module": "POST /:sessionId/checkout",
+      "description": "order content snapshot > stores enriched line items with name, image, price and lineTotal",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.checkout.extra.test.js",
+        "suitePath": [
+          "order content snapshot"
+        ],
+        "sourceFile": "server/routes/cart.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "21b95768a977225a",
+      "ordinal": "TC_0019",
+      "testName": "summary itemCount is the sum of quantities, not distinct lines",
+      "module": "POST /:sessionId/checkout",
+      "description": "order content snapshot > summary itemCount is the sum of quantities, not distinct lines",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.checkout.extra.test.js",
+        "suitePath": [
+          "order content snapshot"
+        ],
+        "sourceFile": "server/routes/cart.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "dd87922264b96e94",
+      "ordinal": "TC_0020",
+      "testName": "list summaries do not leak items or userId",
+      "module": "POST /:sessionId/checkout",
+      "description": "order content snapshot > list summaries do not leak items or userId",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.checkout.extra.test.js",
+        "suitePath": [
+          "order content snapshot"
+        ],
+        "sourceFile": "server/routes/cart.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "04635a4694f53a76",
+      "ordinal": "TC_0021",
+      "testName": "rejects Bearer mock-token-999 with 401 on both endpoints",
+      "module": "POST /:sessionId/checkout",
+      "description": "authorization > rejects Bearer mock-token-999 with 401 on both endpoints",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.checkout.extra.test.js",
+        "suitePath": [
+          "authorization"
+        ],
+        "sourceFile": "server/routes/cart.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "a3aa63d020ee8cf8",
+      "ordinal": "TC_0022",
+      "testName": "rejects Bearer garbage with 401 on both endpoints",
+      "module": "POST /:sessionId/checkout",
+      "description": "authorization > rejects Bearer garbage with 401 on both endpoints",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.checkout.extra.test.js",
+        "suitePath": [
+          "authorization"
+        ],
+        "sourceFile": "server/routes/cart.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "ba6ce0a8bf9a798a",
+      "ordinal": "TC_0023",
+      "testName": "rejects mock-token-1 with 401 on both endpoints",
+      "module": "POST /:sessionId/checkout",
+      "description": "authorization > rejects mock-token-1 with 401 on both endpoints",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.checkout.extra.test.js",
+        "suitePath": [
+          "authorization"
+        ],
+        "sourceFile": "server/routes/cart.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "80846700a714ca81",
+      "ordinal": "TC_0024",
+      "testName": "two users with the same cart contents get separate histories",
+      "module": "POST /:sessionId/checkout",
+      "description": "authorization > two users with the same cart contents get separate histories",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.checkout.extra.test.js",
+        "suitePath": [
+          "authorization"
+        ],
+        "sourceFile": "server/routes/cart.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "e4fff987a69d0b78",
+      "ordinal": "TC_0025",
+      "testName": "saveOrder stores and returns the order",
+      "module": "orders data store / requireAuth",
+      "description": "orders data store > saveOrder stores and returns the order",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "orders data store"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "9db28a23eb78f800",
+      "ordinal": "TC_0026",
+      "testName": "getOrdersByUser sorts newest first",
+      "module": "orders data store / requireAuth",
+      "description": "orders data store > getOrdersByUser sorts newest first",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "orders data store"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "56333d921114e94b",
+      "ordinal": "TC_0027",
+      "testName": "breaks placedAt ties by insertion order, latest first",
+      "module": "orders data store / requireAuth",
+      "description": "orders data store > breaks placedAt ties by insertion order, latest first",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "orders data store"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "dc5805ef726290c7",
+      "ordinal": "TC_0028",
+      "testName": "getOrdersByUser only returns the given user's orders",
+      "module": "orders data store / requireAuth",
+      "description": "orders data store > getOrdersByUser only returns the given user's orders",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "orders data store"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "c92b0189fa5e7227",
+      "ordinal": "TC_0029",
+      "testName": "getOrderForUser enforces ownership",
+      "module": "orders data store / requireAuth",
+      "description": "orders data store > getOrderForUser enforces ownership",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "orders data store"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "79a596eeb9c5ddab",
+      "ordinal": "TC_0030",
+      "testName": "clearOrders empties the store in place",
+      "module": "orders data store / requireAuth",
+      "description": "orders data store > clearOrders empties the store in place",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "orders data store"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "c674c4b8425e5278",
+      "ordinal": "TC_0031",
+      "testName": "tolerates surrounding whitespace",
+      "module": "orders data store / requireAuth",
+      "description": "getUserIdFromAuthHeader edge cases > tolerates surrounding whitespace",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader edge cases"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "fe2d1a57dbb05e46",
+      "ordinal": "TC_0032",
+      "testName": "rejects bearer mock-token-1",
+      "module": "orders data store / requireAuth",
+      "description": "getUserIdFromAuthHeader edge cases > rejects bearer mock-token-1",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader edge cases"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "91f212fe6a89e6ae",
+      "ordinal": "TC_0033",
+      "testName": "rejects Basic mock-token-1",
+      "module": "orders data store / requireAuth",
+      "description": "getUserIdFromAuthHeader edge cases > rejects Basic mock-token-1",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader edge cases"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "7d599e977ccdb823",
+      "ordinal": "TC_0034",
+      "testName": "rejects Bearer  mock-token-1",
+      "module": "orders data store / requireAuth",
+      "description": "getUserIdFromAuthHeader edge cases > rejects Bearer  mock-token-1",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader edge cases"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "4b8b7d1fadd657ac",
+      "ordinal": "TC_0035",
+      "testName": "rejects Bearer mock-token-",
+      "module": "orders data store / requireAuth",
+      "description": "getUserIdFromAuthHeader edge cases > rejects Bearer mock-token-",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader edge cases"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "1b68ddd1bc6fd3aa",
+      "ordinal": "TC_0036",
+      "testName": "rejects Bearer mock-token--1",
+      "module": "orders data store / requireAuth",
+      "description": "getUserIdFromAuthHeader edge cases > rejects Bearer mock-token--1",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader edge cases"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "3c66877dbf13d156",
+      "ordinal": "TC_0037",
+      "testName": "rejects Bearer mock-token-0",
+      "module": "orders data store / requireAuth",
+      "description": "getUserIdFromAuthHeader edge cases > rejects Bearer mock-token-0",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader edge cases"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "a7d4ebd2b0f0025c",
+      "ordinal": "TC_0038",
+      "testName": "responds 401 and does not call next without a valid token",
+      "module": "orders data store / requireAuth",
+      "description": "requireAuth middleware > responds 401 and does not call next without a valid token",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "requireAuth middleware"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "300e3c040424b20d",
+      "ordinal": "TC_0039",
+      "testName": "sets req.userId and calls next for a valid token",
+      "module": "orders data store / requireAuth",
+      "description": "requireAuth middleware > sets req.userId and calls next for a valid token",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.data.test.js",
+        "suitePath": [
+          "requireAuth middleware"
+        ],
+        "sourceFile": "server/data/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "40feaaa93e90a576",
+      "ordinal": "TC_0040",
+      "testName": "computes the discount as subtotal - total",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "buildOrder > computes the discount as subtotal - total",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "buildOrder"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "a23d18ce523a6e75",
+      "ordinal": "TC_0041",
+      "testName": "has zero discount and null coupon when none applied",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "buildOrder > has zero discount and null coupon when none applied",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "buildOrder"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "8ec8c69cfced5857",
+      "ordinal": "TC_0042",
+      "testName": "avoids floating point noise in discount",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "buildOrder > avoids floating point noise in discount",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "buildOrder"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "dca483e7d210e186",
+      "ordinal": "TC_0043",
+      "testName": "defaults placedAt to now",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "buildOrder > defaults placedAt to now",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "buildOrder"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "92aa61bc5a2f394a",
+      "ordinal": "TC_0044",
+      "testName": "sums item quantities and exposes only list fields",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "toOrderSummary > sums item quantities and exposes only list fields",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "toOrderSummary"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "332c1b31fd2bf062",
+      "ordinal": "TC_0045",
+      "testName": "resolves a valid bearer token",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "getUserIdFromAuthHeader > resolves a valid bearer token",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "f15a2ee219e2c70a",
+      "ordinal": "TC_0046",
+      "testName": "returns null for undefined",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "getUserIdFromAuthHeader > returns null for undefined",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "bc271820b16ae85f",
+      "ordinal": "TC_0047",
+      "testName": "returns null for null",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "getUserIdFromAuthHeader > returns null for null",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "05448a6f57c76e1f",
+      "ordinal": "TC_0048",
+      "testName": "returns null for ",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "getUserIdFromAuthHeader > returns null for ",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "834ae066a76e5155",
+      "ordinal": "TC_0049",
+      "testName": "returns null for mock-token-1",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "getUserIdFromAuthHeader > returns null for mock-token-1",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "4018cddcef0e7a64",
+      "ordinal": "TC_0050",
+      "testName": "returns null for Bearer abc",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "getUserIdFromAuthHeader > returns null for Bearer abc",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "7975220379c7eef8",
+      "ordinal": "TC_0051",
+      "testName": "returns null for Bearer mock-token-999",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "getUserIdFromAuthHeader > returns null for Bearer mock-token-999",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "82f86da7c42bd325",
+      "ordinal": "TC_0052",
+      "testName": "returns null for Bearer mock-token-1x",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "getUserIdFromAuthHeader > returns null for Bearer mock-token-1x",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "2f9e09998851ef23",
+      "ordinal": "TC_0053",
+      "testName": "returns null for 42",
+      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
+      "description": "getUserIdFromAuthHeader > returns null for 42",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/orders.util.test.js",
+        "suitePath": [
+          "getUserIdFromAuthHeader"
+        ],
+        "sourceFile": "server/utils/orders.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "c19cad737ec94248",
+      "ordinal": "TC_0054",
+      "testName": "is hidden for guests",
+      "module": "App navbar",
+      "description": "navbar My Orders link > is hidden for guests",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/AppNav.test.jsx",
+        "suitePath": [
+          "navbar My Orders link"
+        ],
+        "sourceFile": "client/src/App.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "63a9d9ded0102b5e",
+      "ordinal": "TC_0055",
+      "testName": "is shown when logged in",
+      "module": "App navbar",
+      "description": "navbar My Orders link > is shown when logged in",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/AppNav.test.jsx",
+        "suitePath": [
+          "navbar My Orders link"
+        ],
+        "sourceFile": "client/src/App.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "ee880fc8ca51275e",
+      "ordinal": "TC_0056",
+      "testName": "warns guests that the order will not be saved (AC3)",
+      "module": "Checkout",
+      "description": "Checkout order history integration > warns guests that the order will not be saved (AC3)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/Checkout.test.jsx",
+        "suitePath": [
+          "Checkout order history integration"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [
+        "AC3"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "73f0f340e7bd2d66",
+      "ordinal": "TC_0057",
+      "testName": "hides the guest notice when logged in",
+      "module": "Checkout",
+      "description": "Checkout order history integration > hides the guest notice when logged in",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/Checkout.test.jsx",
+        "suitePath": [
+          "Checkout order history integration"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "f6dd2ac211e05a08",
+      "ordinal": "TC_0058",
+      "testName": "links to the saved order after a logged-in checkout",
+      "module": "Checkout",
+      "description": "Checkout order history integration > links to the saved order after a logged-in checkout",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/Checkout.test.jsx",
+        "suitePath": [
+          "Checkout order history integration"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "fd9796a83be067e7",
+      "ordinal": "TC_0059",
+      "testName": "does not link to order history after a guest checkout",
+      "module": "Checkout",
+      "description": "Checkout order history integration > does not link to order history after a guest checkout",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/Checkout.test.jsx",
+        "suitePath": [
+          "Checkout order history integration"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "42456579d0e1ca9b",
+      "ordinal": "TC_0060",
+      "testName": "shows a required-field error when checkout-name is empty",
+      "module": "Checkout / OrderDetail",
+      "description": "Checkout form validation > shows a required-field error when checkout-name is empty",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
+        "suitePath": [
+          "Checkout form validation"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "3953706a51f9ecc4",
+      "ordinal": "TC_0061",
+      "testName": "shows a required-field error when checkout-country is empty",
+      "module": "Checkout / OrderDetail",
+      "description": "Checkout form validation > shows a required-field error when checkout-country is empty",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
+        "suitePath": [
+          "Checkout form validation"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "3c17fe507e810377",
+      "ordinal": "TC_0062",
+      "testName": "shows a required-field error when checkout-city is empty",
+      "module": "Checkout / OrderDetail",
+      "description": "Checkout form validation > shows a required-field error when checkout-city is empty",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
+        "suitePath": [
+          "Checkout form validation"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "d1b2f56ba2416040",
+      "ordinal": "TC_0063",
+      "testName": "shows a required-field error when checkout-card is empty",
+      "module": "Checkout / OrderDetail",
+      "description": "Checkout form validation > shows a required-field error when checkout-card is empty",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
+        "suitePath": [
+          "Checkout form validation"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "6610be8261c54555",
+      "ordinal": "TC_0064",
+      "testName": "shows a required-field error when checkout-month is empty",
+      "module": "Checkout / OrderDetail",
+      "description": "Checkout form validation > shows a required-field error when checkout-month is empty",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
+        "suitePath": [
+          "Checkout form validation"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "7b5a8c796e48fb8b",
+      "ordinal": "TC_0065",
+      "testName": "shows a required-field error when checkout-year is empty",
+      "module": "Checkout / OrderDetail",
+      "description": "Checkout form validation > shows a required-field error when checkout-year is empty",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
+        "suitePath": [
+          "Checkout form validation"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "32c9fa8cc06258a9",
+      "ordinal": "TC_0066",
+      "testName": "rejects card number 12345678901 as not 12-19 digits",
+      "module": "Checkout / OrderDetail",
+      "description": "Checkout form validation > rejects card number 12345678901 as not 12-19 digits",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
+        "suitePath": [
+          "Checkout form validation"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "922164c7b452016c",
+      "ordinal": "TC_0067",
+      "testName": "rejects card number 12345678901234567890 as not 12-19 digits",
+      "module": "Checkout / OrderDetail",
+      "description": "Checkout form validation > rejects card number 12345678901234567890 as not 12-19 digits",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
+        "suitePath": [
+          "Checkout form validation"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "8047182fcd033e22",
+      "ordinal": "TC_0068",
+      "testName": "rejects card number 4111abcd11111111 as not 12-19 digits",
+      "module": "Checkout / OrderDetail",
+      "description": "Checkout form validation > rejects card number 4111abcd11111111 as not 12-19 digits",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
+        "suitePath": [
+          "Checkout form validation"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "e2ff7b40bd2a7934",
+      "ordinal": "TC_0069",
+      "testName": "accepts a card number with spaces",
+      "module": "Checkout / OrderDetail",
+      "description": "Checkout form validation > accepts a card number with spaces",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
+        "suitePath": [
+          "Checkout form validation"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "340376616c8e877e",
+      "ordinal": "TC_0070",
+      "testName": "shows the server error when checkout fails",
+      "module": "Checkout / OrderDetail",
+      "description": "Checkout form validation > shows the server error when checkout fails",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
+        "suitePath": [
+          "Checkout form validation"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "d16f857c6a069a72",
+      "ordinal": "TC_0071",
+      "testName": "shows the discount without a coupon label when no coupon code is stored",
+      "module": "Checkout / OrderDetail",
+      "description": "OrderDetail discount line > shows the discount without a coupon label when no coupon code is stored",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
+        "suitePath": [
+          "OrderDetail discount line"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "4ab7e97eca87d005",
+      "ordinal": "TC_0072",
+      "testName": "hides the discount line when the discount is zero",
+      "module": "Checkout / OrderDetail",
+      "description": "OrderDetail discount line > hides the discount line when the discount is zero",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
+        "suitePath": [
+          "OrderDetail discount line"
+        ],
+        "sourceFile": "client/src/pages/Checkout.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "6bee25e000eec5c5",
+      "ordinal": "TC_0073",
+      "testName": "formats a timestamp as a readable date",
+      "module": "formatOrderDate / formatMoney / itemCountLabel",
+      "description": "formatOrderDate > formats a timestamp as a readable date",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/orderFormat.test.js",
+        "suitePath": [
+          "formatOrderDate"
+        ],
+        "sourceFile": "client/src/utils/orderFormat.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "209aaa886c6703cd",
+      "ordinal": "TC_0074",
+      "testName": "returns empty string for invalid input",
+      "module": "formatOrderDate / formatMoney / itemCountLabel",
+      "description": "formatOrderDate > returns empty string for invalid input",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/orderFormat.test.js",
+        "suitePath": [
+          "formatOrderDate"
+        ],
+        "sourceFile": "client/src/utils/orderFormat.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "6e429aa86426fb7f",
+      "ordinal": "TC_0075",
+      "testName": "formats 5 as $5.00",
+      "module": "formatOrderDate / formatMoney / itemCountLabel",
+      "description": "formatMoney > formats 5 as $5.00",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/orderFormat.test.js",
+        "suitePath": [
+          "formatMoney"
+        ],
+        "sourceFile": "client/src/utils/orderFormat.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "989371b277d55c13",
+      "ordinal": "TC_0076",
+      "testName": "formats 19.9 as $19.90",
+      "module": "formatOrderDate / formatMoney / itemCountLabel",
+      "description": "formatMoney > formats 19.9 as $19.90",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/orderFormat.test.js",
+        "suitePath": [
+          "formatMoney"
+        ],
+        "sourceFile": "client/src/utils/orderFormat.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "09f32446174a9e65",
+      "ordinal": "TC_0077",
+      "testName": "formats 12.5 as $12.50",
+      "module": "formatOrderDate / formatMoney / itemCountLabel",
+      "description": "formatMoney > formats 12.5 as $12.50",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/orderFormat.test.js",
+        "suitePath": [
+          "formatMoney"
+        ],
+        "sourceFile": "client/src/utils/orderFormat.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "936114ad5f113159",
+      "ordinal": "TC_0078",
+      "testName": "formats 0 as $0.00",
+      "module": "formatOrderDate / formatMoney / itemCountLabel",
+      "description": "formatMoney > formats 0 as $0.00",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/orderFormat.test.js",
+        "suitePath": [
+          "formatMoney"
+        ],
+        "sourceFile": "client/src/utils/orderFormat.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "489be56229d0c242",
+      "ordinal": "TC_0079",
+      "testName": "formats undefined as $0.00",
+      "module": "formatOrderDate / formatMoney / itemCountLabel",
+      "description": "formatMoney > formats undefined as $0.00",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/orderFormat.test.js",
+        "suitePath": [
+          "formatMoney"
+        ],
+        "sourceFile": "client/src/utils/orderFormat.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "74106f2650b2cce3",
+      "ordinal": "TC_0080",
+      "testName": "formats null as $0.00",
+      "module": "formatOrderDate / formatMoney / itemCountLabel",
+      "description": "formatMoney > formats null as $0.00",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/orderFormat.test.js",
+        "suitePath": [
+          "formatMoney"
+        ],
+        "sourceFile": "client/src/utils/orderFormat.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "7d87b14868710d91",
+      "ordinal": "TC_0081",
+      "testName": "pluralises",
+      "module": "formatOrderDate / formatMoney / itemCountLabel",
+      "description": "itemCountLabel > pluralises",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/orderFormat.test.js",
+        "suitePath": [
+          "itemCountLabel"
+        ],
+        "sourceFile": "client/src/utils/orderFormat.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "e6614889c8bd43bb",
+      "ordinal": "TC_0082",
+      "testName": "redirects to login when logged out",
+      "module": "Orders / OrderDetail",
+      "description": "Orders list page > redirects to login when logged out",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/Orders.test.jsx",
+        "suitePath": [
+          "Orders list page"
+        ],
+        "sourceFile": "client/src/pages/Orders.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "37f243c20456e450",
+      "ordinal": "TC_0083",
+      "testName": "shows a loading state then orders in API order with id, date, count and total (AC1)",
+      "module": "Orders / OrderDetail",
+      "description": "Orders list page > shows a loading state then orders in API order with id, date, count and total (AC1)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/Orders.test.jsx",
+        "suitePath": [
+          "Orders list page"
+        ],
+        "sourceFile": "client/src/pages/Orders.jsx"
+      },
+      "tags": [
+        "AC1"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "633a4095b6420884",
+      "ordinal": "TC_0084",
+      "testName": "shows an empty state, not an error, when there are no orders (AC4)",
+      "module": "Orders / OrderDetail",
+      "description": "Orders list page > shows an empty state, not an error, when there are no orders (AC4)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/Orders.test.jsx",
+        "suitePath": [
+          "Orders list page"
+        ],
+        "sourceFile": "client/src/pages/Orders.jsx"
+      },
+      "tags": [
+        "AC4"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "4e32d5d7ebd518f5",
+      "ordinal": "TC_0085",
+      "testName": "shows an error when the request fails",
+      "module": "Orders / OrderDetail",
+      "description": "Orders list page > shows an error when the request fails",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/Orders.test.jsx",
+        "suitePath": [
+          "Orders list page"
+        ],
+        "sourceFile": "client/src/pages/Orders.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "b0af3ab0e9de8185",
+      "ordinal": "TC_0086",
+      "testName": "opens the order detail when a row is clicked (AC2)",
+      "module": "Orders / OrderDetail",
+      "description": "Orders list page > opens the order detail when a row is clicked (AC2)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/Orders.test.jsx",
+        "suitePath": [
+          "Orders list page"
+        ],
+        "sourceFile": "client/src/pages/Orders.jsx"
+      },
+      "tags": [
+        "AC2"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "262c3f6b6d8d27fa",
+      "ordinal": "TC_0087",
+      "testName": "shows all line items, discount and total (AC2)",
+      "module": "Orders / OrderDetail",
+      "description": "Order detail page > shows all line items, discount and total (AC2)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/Orders.test.jsx",
+        "suitePath": [
+          "Order detail page"
+        ],
+        "sourceFile": "client/src/pages/Orders.jsx"
+      },
+      "tags": [
+        "AC2"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "bef289fb79c43139",
+      "ordinal": "TC_0088",
+      "testName": "hides the discount line when no discount applied",
+      "module": "Orders / OrderDetail",
+      "description": "Order detail page > hides the discount line when no discount applied",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/Orders.test.jsx",
+        "suitePath": [
+          "Order detail page"
+        ],
+        "sourceFile": "client/src/pages/Orders.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "4dd5db49b9d752cb",
+      "ordinal": "TC_0089",
+      "testName": "shows an error for a missing order",
+      "module": "Orders / OrderDetail",
+      "description": "Order detail page > shows an error for a missing order",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/Orders.test.jsx",
+        "suitePath": [
+          "Order detail page"
+        ],
+        "sourceFile": "client/src/pages/Orders.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "fcf1d86a721cb551",
+      "ordinal": "TC_0090",
+      "testName": "sends the bearer token when logged in",
+      "module": "getOrders / getOrder / checkout",
+      "description": "orders API client > sends the bearer token when logged in",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/ordersApi.test.js",
+        "suitePath": [
+          "orders API client"
+        ],
+        "sourceFile": "client/src/api/client.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "614b44db379932f5",
+      "ordinal": "TC_0091",
+      "testName": "omits Authorization for guests",
+      "module": "getOrders / getOrder / checkout",
+      "description": "orders API client > omits Authorization for guests",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/ordersApi.test.js",
+        "suitePath": [
+          "orders API client"
+        ],
+        "sourceFile": "client/src/api/client.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "bed64903c9e45578",
+      "ordinal": "TC_0092",
+      "testName": "encodes the order id in the detail URL",
+      "module": "getOrders / getOrder / checkout",
+      "description": "orders API client > encodes the order id in the detail URL",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/ordersApi.test.js",
+        "suitePath": [
+          "orders API client"
+        ],
+        "sourceFile": "client/src/api/client.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "8cbf106363760c30",
+      "ordinal": "TC_0093",
+      "testName": "attaches the token to checkout so the order is saved",
+      "module": "getOrders / getOrder / checkout",
+      "description": "orders API client > attaches the token to checkout so the order is saved",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/ordersApi.test.js",
+        "suitePath": [
+          "orders API client"
+        ],
+        "sourceFile": "client/src/api/client.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "9a7baeab67b36f16",
+      "ordinal": "TC_0094",
+      "testName": "throws the server error message on failure",
+      "module": "getOrders / getOrder / checkout",
+      "description": "orders API client > throws the server error message on failure",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/ordersApi.test.js",
+        "suitePath": [
+          "orders API client"
+        ],
+        "sourceFile": "client/src/api/client.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "019c40abfd9fe383",
+      "ordinal": "TC_0095",
+      "testName": "redirects guests to /login and hides the children",
+      "module": "RequireLogin",
+      "description": "RequireLogin > redirects guests to /login and hides the children",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/RequireLogin.test.jsx",
+        "suitePath": [
+          "RequireLogin"
+        ],
+        "sourceFile": "client/src/components/RequireLogin.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    },
+    {
+      "testKey": "36bfba65449d51cf",
+      "ordinal": "TC_0096",
+      "testName": "renders children when a user is stored",
+      "module": "RequireLogin",
+      "description": "RequireLogin > renders children when a user is stored",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/RequireLogin.test.jsx",
+        "suitePath": [
+          "RequireLogin"
+        ],
+        "sourceFile": "client/src/components/RequireLogin.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-012"
+    }
+  ],
+  "results": [
+    {
+      "testKey": "24677ed9c54ac100",
+      "status": "Passed",
+      "durationMs": 125.42,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "5d2dfc3c1b215b61",
+      "status": "Passed",
+      "durationMs": 31.34,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "91fbbb24e25209a4",
+      "status": "Passed",
+      "durationMs": 22.51,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "7eafee117bd1ca8d",
+      "status": "Passed",
+      "durationMs": 95.75,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "99f6ea57eee6b97a",
+      "status": "Passed",
+      "durationMs": 56.3,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "9d7d2c9ae28d390a",
+      "status": "Passed",
+      "durationMs": 29.5,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "68b436690f1a7920",
+      "status": "Passed",
+      "durationMs": 13.86,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "0eb10382af14ed56",
+      "status": "Passed",
+      "durationMs": 74.41,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "3b1da8361590f230",
+      "status": "Passed",
+      "durationMs": 31.83,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "102552e07c3d830f",
+      "status": "Passed",
+      "durationMs": 10.04,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "3d8deda9dcb57c5c",
+      "status": "Passed",
+      "durationMs": 11.14,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "1b5bffb491cd8bea",
+      "status": "Passed",
+      "durationMs": 22.47,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "42f46253485870e8",
+      "status": "Passed",
+      "durationMs": 35.47,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "1214e7c0525b1e76",
+      "status": "Passed",
+      "durationMs": 113.23,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "ebab1ab5438b03c5",
+      "status": "Passed",
+      "durationMs": 17.61,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "a5534e6dcf7af614",
+      "status": "Passed",
+      "durationMs": 18.92,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "dcad973d92681001",
+      "status": "Passed",
+      "durationMs": 36.06,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "7567d817b31e8cfb",
+      "status": "Passed",
+      "durationMs": 93.32,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "21b95768a977225a",
+      "status": "Passed",
+      "durationMs": 44.5,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "dd87922264b96e94",
+      "status": "Passed",
+      "durationMs": 41.89,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "04635a4694f53a76",
+      "status": "Passed",
+      "durationMs": 31.13,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "a3aa63d020ee8cf8",
+      "status": "Passed",
+      "durationMs": 20.64,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "ba6ce0a8bf9a798a",
+      "status": "Passed",
+      "durationMs": 20.74,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "80846700a714ca81",
+      "status": "Passed",
+      "durationMs": 68.18,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "e4fff987a69d0b78",
+      "status": "Passed",
+      "durationMs": 16.73,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "9db28a23eb78f800",
+      "status": "Passed",
+      "durationMs": 4.9,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "56333d921114e94b",
+      "status": "Passed",
+      "durationMs": 1.09,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "dc5805ef726290c7",
+      "status": "Passed",
+      "durationMs": 1.7,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "c92b0189fa5e7227",
+      "status": "Passed",
+      "durationMs": 4.17,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "79a596eeb9c5ddab",
+      "status": "Passed",
+      "durationMs": 0.94,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "c674c4b8425e5278",
+      "status": "Passed",
+      "durationMs": 1.21,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "fe2d1a57dbb05e46",
+      "status": "Passed",
+      "durationMs": 0.91,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "91f212fe6a89e6ae",
+      "status": "Passed",
+      "durationMs": 1.15,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "7d599e977ccdb823",
+      "status": "Passed",
+      "durationMs": 0.48,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "4b8b7d1fadd657ac",
+      "status": "Passed",
+      "durationMs": 0.44,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "1b68ddd1bc6fd3aa",
+      "status": "Passed",
+      "durationMs": 0.48,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "3c66877dbf13d156",
+      "status": "Passed",
+      "durationMs": 0.48,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "a7d4ebd2b0f0025c",
+      "status": "Passed",
+      "durationMs": 10.92,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "300e3c040424b20d",
+      "status": "Passed",
+      "durationMs": 1.54,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "40feaaa93e90a576",
+      "status": "Passed",
+      "durationMs": 13.39,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "a23d18ce523a6e75",
+      "status": "Passed",
+      "durationMs": 1.79,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "8ec8c69cfced5857",
+      "status": "Passed",
+      "durationMs": 1.08,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "dca483e7d210e186",
+      "status": "Passed",
+      "durationMs": 1.03,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "92aa61bc5a2f394a",
+      "status": "Passed",
+      "durationMs": 1.48,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "332c1b31fd2bf062",
+      "status": "Passed",
+      "durationMs": 1.75,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "f15a2ee219e2c70a",
+      "status": "Passed",
+      "durationMs": 0.79,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "bc271820b16ae85f",
+      "status": "Passed",
+      "durationMs": 0.54,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "05448a6f57c76e1f",
+      "status": "Passed",
+      "durationMs": 1.09,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "834ae066a76e5155",
+      "status": "Passed",
+      "durationMs": 0.75,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "4018cddcef0e7a64",
+      "status": "Passed",
+      "durationMs": 0.7,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "7975220379c7eef8",
+      "status": "Passed",
+      "durationMs": 1.77,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "82f86da7c42bd325",
+      "status": "Passed",
+      "durationMs": 0.65,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "2f9e09998851ef23",
+      "status": "Passed",
+      "durationMs": 1.08,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "c19cad737ec94248",
+      "status": "Passed",
+      "durationMs": 255.83,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "63a9d9ded0102b5e",
+      "status": "Passed",
+      "durationMs": 45.73,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "ee880fc8ca51275e",
+      "status": "Passed",
+      "durationMs": 188.19,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "73f0f340e7bd2d66",
+      "status": "Passed",
+      "durationMs": 28.12,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "f6dd2ac211e05a08",
+      "status": "Passed",
+      "durationMs": 1620.82,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "fd9796a83be067e7",
+      "status": "Passed",
+      "durationMs": 962.96,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "42456579d0e1ca9b",
+      "status": "Passed",
+      "durationMs": 1522.14,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "3953706a51f9ecc4",
+      "status": "Passed",
+      "durationMs": 897.12,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "3c17fe507e810377",
+      "status": "Passed",
+      "durationMs": 856.62,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "d1b2f56ba2416040",
+      "status": "Passed",
+      "durationMs": 645.75,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "6610be8261c54555",
+      "status": "Passed",
+      "durationMs": 761.69,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "7b5a8c796e48fb8b",
+      "status": "Passed",
+      "durationMs": 562.51,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "32c9fa8cc06258a9",
+      "status": "Passed",
+      "durationMs": 745.92,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "922164c7b452016c",
+      "status": "Passed",
+      "durationMs": 767.56,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "8047182fcd033e22",
+      "status": "Passed",
+      "durationMs": 904.58,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "e2ff7b40bd2a7934",
+      "status": "Passed",
+      "durationMs": 839.01,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "340376616c8e877e",
+      "status": "Passed",
+      "durationMs": 881.58,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "d16f857c6a069a72",
+      "status": "Passed",
+      "durationMs": 116.13,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "4ab7e97eca87d005",
+      "status": "Passed",
+      "durationMs": 20.26,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "6bee25e000eec5c5",
+      "status": "Passed",
+      "durationMs": 101.77,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "209aaa886c6703cd",
+      "status": "Passed",
+      "durationMs": 1.15,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "6e429aa86426fb7f",
+      "status": "Passed",
+      "durationMs": 1.01,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "989371b277d55c13",
+      "status": "Passed",
+      "durationMs": 0.6,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "09f32446174a9e65",
+      "status": "Passed",
+      "durationMs": 0.55,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "936114ad5f113159",
+      "status": "Passed",
+      "durationMs": 0.5,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "489be56229d0c242",
+      "status": "Passed",
+      "durationMs": 0.47,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "74106f2650b2cce3",
+      "status": "Passed",
+      "durationMs": 0.64,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "7d87b14868710d91",
+      "status": "Passed",
+      "durationMs": 1.18,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "e6614889c8bd43bb",
+      "status": "Passed",
+      "durationMs": 159.23,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "37f243c20456e450",
+      "status": "Passed",
+      "durationMs": 146.62,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "633a4095b6420884",
+      "status": "Passed",
+      "durationMs": 20.61,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "4e32d5d7ebd518f5",
+      "status": "Passed",
+      "durationMs": 14.76,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "b0af3ab0e9de8185",
+      "status": "Passed",
+      "durationMs": 531.96,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "262c3f6b6d8d27fa",
+      "status": "Passed",
+      "durationMs": 28.69,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "bef289fb79c43139",
+      "status": "Passed",
+      "durationMs": 24.67,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "4dd5db49b9d752cb",
+      "status": "Passed",
+      "durationMs": 17.62,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "fcf1d86a721cb551",
+      "status": "Passed",
+      "durationMs": 10.68,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "614b44db379932f5",
+      "status": "Passed",
+      "durationMs": 1.35,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "bed64903c9e45578",
+      "status": "Passed",
+      "durationMs": 1.08,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "8cbf106363760c30",
+      "status": "Passed",
+      "durationMs": 4.56,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "9a7baeab67b36f16",
+      "status": "Passed",
+      "durationMs": 8.5,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "019c40abfd9fe383",
+      "status": "Passed",
+      "durationMs": 179.56,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "36bfba65449d51cf",
+      "status": "Passed",
+      "durationMs": 10.76,
+      "retries": 0,
+      "flaky": false
+    }
+  ],
+  "totals": {
+    "tests": 96,
+    "passed": 96,
+    "failed": 0,
+    "skipped": 0,
+    "developer": 83,
+    "agent": 13
+  },
+  "coverage": {
+    "server": {
+      "server/data/orders.js": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "server/routes/cart.js": {
+        "lines": 74.41,
+        "statements": 75,
+        "functions": 62.5,
+        "branches": 68.75
+      },
+      "server/routes/orders.js": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "server/utils/auth.js": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "server/utils/orders.js": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      }
+    },
+    "client": {
+      "client/src/App.jsx": {
+        "lines": 91.66,
+        "statements": 82.14,
+        "functions": 55.55,
+        "branches": 71.42
+      },
+      "client/src/api/client.js": {
+        "lines": 78.26,
+        "statements": 74.07,
+        "functions": 36.36,
+        "branches": 60
+      },
+      "client/src/components/RequireLogin.jsx": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "client/src/pages/Checkout.jsx": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "client/src/pages/OrderDetail.jsx": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "client/src/pages/Orders.jsx": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "client/src/utils/orderFormat.js": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      }
+    }
+  },
+  "quality": [
+    {
+      "file": "server/routes/cart.js",
+      "lines": "66-86",
+      "finding": "checkout handler: several branches (empty cart, try/catch, guest vs user) but readable; no issue"
+    },
+    {
+      "file": "server/data/orders.js",
+      "lines": "10-14",
+      "finding": "getOrdersByUser tie-break calls orders.indexOf inside the sort comparator (O(n^2)); acceptable for an in-memory demo store",
+      "issue": true
+    },
+    {
+      "file": "server/utils/orders.js, server/utils/auth.js, server/routes/orders.js",
+      "lines": "all",
+      "finding": "clean"
+    },
+    {
+      "file": "client/src/pages/Checkout.jsx",
+      "lines": "25-45",
+      "finding": "handleCheckout is clean; confirmation prints raw `$${order.total}` instead of formatMoney, so 90.5 renders as $90.5",
+      "issue": true
+    },
+    {
+      "file": "client/src/pages/OrderDetail.jsx",
+      "lines": "11-15",
+      "finding": "effect has no cancellation; a late response for a previous orderId could overwrite state (minor reliability risk)",
+      "issue": true
+    },
+    {
+      "file": "client/src/pages/Orders.jsx, client/src/api/client.js, client/src/utils/orderFormat.js, client/src/components/RequireLogin.jsx",
+      "lines": "all",
+      "finding": "clean; no duplicated blocks across sibling files"
+    }
+  ]
+}

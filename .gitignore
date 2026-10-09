@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.vitest-cache/
+.env
+*.log
+
+# SpurQuality — contains a live credential
+.vscode/mcp.json
+
+# SpurQuality — contains a live credential
+.mcp.json

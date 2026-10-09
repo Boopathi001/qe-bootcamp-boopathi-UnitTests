@@ -1,0 +1,69 @@
+[
+  {
+    "id": "ui::SHOP-ST-012::placed-order-shows-in-history-and-matches-its-confirmation",
+    "name": "Verify a placed order appears in order history and its detail matches the Order Confirmation (AC1, AC2)",
+    "layer": "ui",
+    "storyId": "SHOP-ST-012",
+    "suggestedAs": "Placed order shows in history and matches its confirmation",
+    "priority": "recommended",
+    "covers": [
+      "AC1",
+      "AC2"
+    ],
+    "alsoChecks": [],
+    "preconditions": [
+      "ShopNest client and API running",
+      "A registered user"
+    ],
+    "testDataNeeded": [
+      "a registered user",
+      "products to add to the cart"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "action": "Log in as the registered user",
+        "expected": null
+      },
+      {
+        "n": 2,
+        "action": "Add items to the cart",
+        "expected": null
+      },
+      {
+        "n": 3,
+        "action": "Open the cart and complete checkout",
+        "expected": "The Order Confirmation shows an order ID, the line items and the total"
+      },
+      {
+        "n": 4,
+        "action": "Open /orders (Order History)",
+        "expected": "AC1: the new order is the first row, with the same order ID, a date and the same total as the Order Confirmation"
+      },
+      {
+        "n": 5,
+        "action": "Open that order from the list",
+        "expected": "AC2: the detail lists all its line items and its total equals the total on the Order Confirmation"
+      }
+    ],
+    "status": "passed",
+    "origin": "agent",
+    "file": "src/features/OrderHistory.feature",
+    "durationMs": 22039,
+    "locatorFiles": [
+      "src/locators/HomePage.json",
+      "src/locators/CartPage.json",
+      "src/locators/CheckoutPage.json",
+      "src/locators/OrdersPage.json",
+      "src/locators/OrderDetailPage.json"
+    ],
+    "pageObjects": [
+      "CartPage",
+      "CheckoutPage",
+      "OrdersPage",
+      "OrderDetailPage"
+    ],
+    "stepDefinitions": "src/step_definitions/OrderHistorySteps.js",
+    "reportFile": "reports/ui-test-report-SHOP-ST-012.html"
+  }
+]

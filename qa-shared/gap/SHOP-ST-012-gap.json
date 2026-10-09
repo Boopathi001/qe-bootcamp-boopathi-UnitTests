@@ -1,0 +1,16 @@
+{
+  "storyId": "SHOP-ST-012",
+  "generatedAt": "2026-10-07T12:00:00Z",
+  "criteriaSource": "explicit",
+  "criteria": [
+    { "id": "AC1", "text": "After placing an order while logged in, that order appears at the top of /orders with the correct ID, date, and total.", "type": "ui_only", "verdict": "unit_covered", "provedBy": ["shows a loading state then orders in API order with id, date, count and total (AC1)", "lists orders newest-first with summary fields (AC1)"], "uiRisk": true },
+    { "id": "AC2", "text": "Opening an order from the list shows all its line items and matches the total on its original Order Confirmation screen.", "type": "ui_only", "verdict": "unit_covered", "provedBy": ["opens the order detail when a row is clicked (AC2)", "shows all line items, discount and total (AC2)", "detail total matches the checkout confirmation (AC2)"], "uiRisk": true },
+    { "id": "AC3", "text": "A guest checkout (not logged in) does not appear in any user's Order History.", "type": "logic", "verdict": "api_covered", "provedBy": ["Verify POST /cart/{sessionId}/checkout succeeds for a guest but does not store the order (equivalence)", "does not persist guest checkouts (AC3)"], "uiRisk": false },
+    { "id": "AC4", "text": "/orders for a user with no past orders shows an empty state, not an error.", "type": "ui_only", "verdict": "unit_covered", "provedBy": ["shows an empty state, not an error, when there are no orders (AC4)"], "uiRisk": true }
+  ],
+  "uiTestCases": [
+    { "name": "Placed order shows in history and matches its confirmation", "priority": "recommended", "covers": ["AC1", "AC2"], "alsoChecks": [], "flow": ["Log in as a registered user", "Add items to the cart and check out", "Note the order ID, items and total on the confirmation screen", "Open /orders", "Open the order from the list"], "check": ["AC1: new order is the first row with the same ID, a date and the same total", "AC2: detail lists all line items and its total equals the confirmation total"], "why": "AC1 and AC2 are backed only by component tests with a faked server" },
+    { "name": "Empty order history for a new user", "priority": "recommended", "covers": ["AC4"], "alsoChecks": [], "flow": ["Log in as a user with no orders", "Open /orders"], "check": ["AC4: an empty-state message is shown and no error appears"], "why": "AC4 is backed only by a component test with a faked server; needs an account with no orders" }
+  ],
+  "missingBelowUi": []
+}

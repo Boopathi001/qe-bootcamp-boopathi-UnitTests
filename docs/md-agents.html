@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopNest MD Agents</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1b1f24; --muted:#5a6572; --line:#d8dee4; --card:#f5f7fa; --accent:#1f6feb; --ok:#1a7f37; --todo:#9a6700; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#0f1318; --fg:#e6ebf0; --muted:#9aa6b2; --line:#2b333c; --card:#171d24; --accent:#58a6ff; --ok:#3fb950; --todo:#d29922; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; }
+  h2 { font-size: 1.35rem; margin: 40px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 24px 0 6px; }
+  .muted { color: var(--muted); }
+  code { background: var(--card); border: 1px solid var(--line); padding: 1px 6px; border-radius: 4px; font-size: .9em; }
+  pre { background: var(--card); border: 1px solid var(--line); padding: 12px; border-radius: 6px; overflow-x: auto; font-size: .85rem; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--card); }
+  .tablewrap { overflow-x: auto; }
+  .badge { display:inline-block; padding: 1px 8px; border-radius: 999px; font-size: .8rem; border: 1px solid currentColor; }
+  .done { color: var(--ok); }
+  .todo { color: var(--todo); }
+  .note { border-left: 4px solid var(--accent); background: var(--card); padding: 10px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px 12px 52px; margin: 10px 0; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; text-align: center; line-height: 26px; font-weight: 600; }
+  .steps b { display:block; margin-bottom: 2px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>ShopNest MD Agents</h1>
+<p class="muted">Test commands that live as plain markdown files. You run each one by typing <code>/name</code> in Claude Code (for example <code>/ui-gap SHOP-ST-012</code>). No MCP server, no SpurQuality, no database. Claude Code reads the file and follows it.</p>
+<p class="muted">Last updated: 2026-10-07. This page grows as each agent is added.</p>
+
+<h2>Status</h2>
+<div class="tablewrap">
+<table>
+  <tr><th>Agent</th><th>File</th><th>What it does</th><th>Status</th></tr>
+  <tr><td>Implement a story</td><td><code>ShopNest/.claude/commands/implement-story.md</code></td><td>Reads a story from <code>qa-shared/story/</code>, implements it in the app, saves the OpenAPI spec for any new API, and raises a PR against the branch you choose</td><td><span class="badge done">written, not yet tried</span></td></tr>
+  <tr><td>Dev (unit tests)</td><td><code>ShopNest/.claude/commands/dev-unit.md</code></td><td>Writes, runs and reports unit tests for the developer's code</td><td><span class="badge done">written, first run done</span></td></tr>
+  <tr><td>API tests</td><td><code>ShopNest-API-Automation/.claude/commands/api-test.md</code></td><td>Discovers endpoints (spec from <code>qa-shared/api-doc/</code> first), writes and runs API tests</td><td><span class="badge done">run once: 24 scenarios passed</span></td></tr>
+  <tr><td>UI gap</td><td><code>ShopNest-AI-Automation-Framework/.claude/commands/ui-gap.md</code> (the UI framework)</td><td>Finds which acceptance criteria unit and API tests already prove, so the UI only tests what is left (UI scope only)</td><td><span class="badge done">run on SHOP-ST-012</span></td></tr>
+  <tr><td>Web 1: generate test cases</td><td><code>ShopNest-AI-Automation-Framework/.claude/commands/web-generate-test.md</code></td><td>Turns the UI test cases the gap agent suggested into full test cases (only those) and prints them in chat</td><td><span class="badge done">run once on SHOP-ST-012</span></td></tr>
+  <tr><td>Web 2: explore, automate, execute, report</td><td><code>ShopNest-AI-Automation-Framework/.claude/commands/web-automate-test.md</code></td><td>Finds locators with Playwright, writes the Cucumber automation, runs it, builds the HTML report</td><td><span class="badge done">run once: 1 UI test case passed</span></td></tr>
+</table>
+</div>
+
+<h2>How the agents fit together</h2>
+<p>Every agent reads and writes the same shared folder, <code>qa-shared/</code>, in the ShopNest app repo. It is committed to git, so the whole team sees the same data and nothing is lost between sessions.</p>
+<pre>qa-shared/
+  story/&lt;STORY-ID&gt;.md              the story and its numbered acceptance criteria (AC1, AC2 ...)
+                                    written by a person, not by an agent
+  tests/&lt;STORY-ID&gt;.unit.json       written by the Dev agent
+  tests/&lt;STORY-ID&gt;.api.json        written by the API agent
+  tests/&lt;STORY-ID&gt;.ui.json         written by the two Web agents
+  gap/&lt;STORY-ID&gt;-gap.md/.json      written by the UI-gap agent
+  api-doc/&lt;STORY-ID&gt;.openapi.yaml  written by /implement-story, read by /api-test</pre>
+<p>One file per story, so two people working on different stories never edit the same file.</p>
+<p>The idea in one line: unit and API tests are cheap, UI tests are expensive. Test as much as possible low down, then write only the UI tests that nothing below already proves.</p>
+
+<h2>Implement-story command</h2>
+<p><b>File:</b> <code>D:\Frameworks\ShopNest\.claude\commands\implement-story.md</code></p>
+
+<h3>What it is, in plain words</h3>
+<p>The step that comes first. You pick a story, it builds the feature in the ShopNest app, writes down the API it created as an OpenAPI file, and opens a pull request. Tests are not part of it: the other commands do those afterwards.</p>
+
+<h3>How to use it</h3>
+<ol>
+  <li>Make sure the story is in <code>qa-shared/story/&lt;STORY-ID&gt;.md</code>, with its acceptance criteria.</li>
+  <li>Open Claude Code in <code>D:\Frameworks\ShopNest</code>.</li>
+  <li>Run <code>/implement-story</code>, or <code>/implement-story SHOP-ST-013</code> to skip the first question.</li>
+</ol>
+
+<h3>The steps</h3>
+<ol class="steps">
+  <li><b>Choose and read the story</b>Asks which story to implement and lists the files in <code>qa-shared/story/</code> to pick from. Then it prints a short plan (acceptance criteria, files it expects to touch, endpoints it expects to add) and carries on.</li>
+  <li><b>Read the code</b>Reads the files the story touches and a similar finished feature, so the new code looks like the old code.</li>
+  <li><b>Make a branch</b>Creates <code>feature/&lt;story-id&gt;-&lt;slug&gt;</code>. If you have uncommitted changes it asks first, so they never end up in the story's commit.</li>
+  <li><b>Implement</b>Builds every acceptance criterion and nothing more. Every new button, input, list row, message and empty state gets a <code>data-testid</code>, because the UI automation finds elements by it. It writes no tests.</li>
+  <li><b>Save the API spec</b>If the story adds or changes an endpoint, it writes <code>qa-shared/api-doc/&lt;STORY-ID&gt;.openapi.yaml</code> by itself, from the code it just wrote (not from the story text): every status the code can return, every constraint the code enforces, and login-token security where needed. If the server is running it checks each endpoint with one real call. Then it runs the existing tests and the client build.</li>
+  <li><b>Raise the PR</b>Prints a summary (each criterion done or not done, files, spec path, test results), then asks <b>which branch to raise the PR against</b>. Your answer is the go-ahead: it commits only the story's own files (never <code>git add -A</code>), pushes the feature branch and opens the PR with a checklist of the acceptance criteria. It never force-pushes and never merges.</li>
+</ol>
+
+<h3>Rules it always follows</h3>
+<ul>
+  <li>Implements only what the acceptance criteria say. No extra features, no unrelated refactors.</li>
+  <li>Never invents an endpoint, status code or constraint in the spec: it comes from the code.</li>
+  <li>Never raises the PR before you have chosen the target branch, and never hides a failing test or an unfinished criterion: it goes in the summary and the PR body.</li>
+  <li>Never stages <code>.env</code>, <code>.mcp.json</code>, <code>reports/</code>, <code>coverage</code> or <code>node_modules</code>.</li>
+</ul>
+
+<div class="note">
+<b>Known open points</b>
+<ul>
+  <li>Not yet run. It will create real branches, commits and PRs, so try it first on a small story.</li>
+  <li>The target branch is always asked. The command does not assume <code>main</code> or <code>integration</code>.</li>
+  <li><code>/api-test</code> now looks for the spec in <code>qa-shared/api-doc/</code> first, then in its own <code>api-doc/</code> folder.</li>
+  <li>The order after this command: <code>/dev-unit</code>, then <code>/api-test</code>, then <code>/ui-gap</code>, then the two web commands.</li>
+</ul>
+</div>
+
+<h2>Dev agent</h2>
+<p><b>File:</b> <code>D:\Frameworks\ShopNest\.claude\commands\dev-unit.md</code></p>
+
+<h3>What it is, in plain words</h3>
+<p>A developer says "write unit tests for this PR". The agent finds which files changed, works out what needs testing, writes the test files, runs them, checks coverage and code quality, and saves a report. It does the whole job in one go and only asks you a question when it truly cannot find the answer itself.</p>
+
+<h3>How to use it</h3>
+<ol>
+  <li>Open Claude Code in <code>D:\Frameworks\ShopNest</code>.</li>
+  <li>Optional: put the story in <code>qa-shared/story/SHOP-ST-012.md</code>, with the acceptance criteria numbered AC1, AC2 and so on.</li>
+  <li>Ask: <code>/dev-unit https://github.com/SpurQLab/ShopNest/pull/12 SHOP-ST-012</code>, or give a branch, a file, or say "my changes" (<code>/dev-unit my changes SHOP-ST-012</code>).</li>
+  <li>Read the result, then commit yourself. The agent never commits.</li>
+</ol>
+
+<h3>The 6 steps</h3>
+<ol class="steps">
+  <li><b>Scope</b>Finds the changed files using git (PR, branch, commit, file, or uncommitted changes). Throws away tests, lock files and config. Splits the rest into files that have real logic (conditions, calculations) and files that do not (entry points, data, config). Also notices tests the developer already wrote, so they count and are not duplicated.</li>
+  <li><b>Plan the test cases by type</b>Reads each file with logic and picks from seven test case types, each only when it really applies: <code>happy_path</code> (valid input, normal result), <code>equivalence</code> (one example from each class of input), <code>boundary</code> (just below, on and just above every limit), <code>negative</code> (invalid input is rejected), <code>condition</code> (both sides of every <code>if</code>), <code>error_handling</code> (failure paths) and <code>parameter_use</code> (null, empty, zero, NaN and other unusual values). A value is never tested twice under two types. It checks the existing tests first so it only plans what is missing, then <b>prints the planned test cases in chat</b> as a table (function, type, test case, input, expected, criterion) before writing any file, and carries on without waiting.</li>
+  <li><b>Write the tests</b>Writes the test files itself, in the same style as the tests already in the repo. Each test name ends with the criterion it proves, like <code>rejects quantity below 1 (AC3)</code>. Every name is unique.</li>
+  <li><b>Run and check</b>Runs vitest in <code>server/</code> and <code>client/</code> separately, with coverage. If a test fails, it decides whether the test or the source is wrong. A wrong test is fixed. A real bug in the source stays failing and is reported. It never changes an assertion just to make a test pass. Maximum 2 retries per test.</li>
+  <li><b>Quality and lint</b>Reviews each source file for overly complex functions, copied code, and reliability problems. Runs the linter if the project has one. If there is no linter it says "not run", not "0 problems".</li>
+  <li><b>Record and report</b>Saves the test list to <code>qa-shared/tests/&lt;STORY-ID&gt;.unit.json</code> and writes the HTML and JSON reports into <code>reports/</code>. Then double-checks that names are unique and the counts match.</li>
+</ol>
+
+<h3>When it asks you a question</h3>
+<ul>
+  <li>You gave no scope (no PR, branch, file or "my changes").</li>
+  <li>No story id can be found anywhere (it checks the PR title, branch name and your message first).</li>
+  <li>A test still fails after 2 retries and looks like a real bug in the source.</li>
+  <li>Coverage will not run.</li>
+</ul>
+<p>It never asks "shall I continue?" between steps.</p>
+
+<h3>Tools it may use</h3>
+<p><code>Read</code>, <code>Write</code>, <code>Edit</code>, <code>Bash</code>, <code>Grep</code>, <code>Glob</code> and <code>AskUserQuestion</code>. Nothing else. No MCP tools.</p>
+
+<h3>What it saves</h3>
+<div class="tablewrap">
+<table>
+  <tr><th>File</th><th>What is in it</th></tr>
+  <tr><td><code>qa-shared/tests/&lt;STORY-ID&gt;.unit.json</code></td><td>One entry per test. Used by the UI-gap agent.</td></tr>
+  <tr><td><code>reports/unit-test-gen-report.html</code></td><td>The page you read: tiles for tests, coverage, quality, lint, then a table of every test.</td></tr>
+  <tr><td><code>reports/unit-test-gen-report.json</code></td><td>The same data for tools.</td></tr>
+  <tr><td><code>reports/unit-test-case.json</code></td><td>Test list and results in the format already used in this repo.</td></tr>
+</table>
+</div>
+
+<h3>What one test entry looks like</h3>
+<pre>{
+  "id": "server/tests/cart.utils.test.js::cart utils &gt; adds item (AC1)",
+  "name": "adds item (AC1)",
+  "layer": "unit",
+  "storyId": "SHOP-ST-012",
+  "file": "server/tests/cart.utils.test.js",
+  "sourceFile": "server/utils/cart.js",
+  "functionUnderTest": "addItem",
+  "covers": ["AC1"],
+  "type": "happy_path",
+  "level": "plain",
+  "status": "passed",
+  "durationMs": 3.2,
+  "origin": "agent"
+}</pre>
+<div class="tablewrap">
+<table>
+  <tr><th>Field</th><th>Meaning</th></tr>
+  <tr><td><code>type</code></td><td>One of the seven test case types above. A test the developer already wrote gets the type that matches what it checks.</td></tr>
+  <tr><td><code>covers</code></td><td>Which acceptance criteria this test proves. Comes from the <code>(ACn)</code> in the name. Empty list if none.</td></tr>
+  <tr><td><code>level</code></td><td><code>http</code> = calls the real route with supertest. <code>mocked</code> = fakes the network, so it does not prove the real API works. <code>plain</code> = anything else.</td></tr>
+  <tr><td><code>origin</code></td><td><code>developer</code> if the test already existed, <code>agent</code> if the agent wrote it.</td></tr>
+  <tr><td><code>id</code></td><td>Unique key. Running the agent again replaces the entry with the same id and never makes duplicates.</td></tr>
+</table>
+</div>
+
+<h3>Rules it always follows</h3>
+<ul>
+  <li>A real bug in the source is reported, never hidden and never "fixed" by bending a test.</li>
+  <li>It only writes to test folders, <code>qa-shared/</code> and <code>reports/</code>. It does not change source code.</li>
+  <li>It never commits, and nothing is sent anywhere.</li>
+  <li>If a step cannot run, it says which step and why, and carries on with the others.</li>
+  <li>Coverage is reported as four separate numbers (lines, statements, functions, branches), because 100% functions can still hide untested branches.</li>
+</ul>
+
+<div class="note">
+<b>Known open points</b>
+<ul>
+  <li>First run produced <code>qa-shared/tests/SHOP-ST-012.unit.json</code>: 96 tests, all passed. The story file now exists, but only 10 of the 96 tests carry an <code>(ACn)</code> tag, because the rest were written before it. Re-running <code>/dev-unit</code> adds the tags and the new <code>type</code> field.</li>
+  <li>The old MCP tool worked out "which function does each test cover" with a syntax-tree parser. The agent now does this by reading the code, which is less exact.</li>
+  <li>These are slash commands, not subagents, so they run in your own session: the question popup works, tables and drawings reach you unchanged, and MCP tools reconnect normally. The cost is that their work uses your chat's context.</li>
+</ul>
+</div>
+
+<h2>API agent</h2>
+<p><b>File:</b> <code>D:\Frameworks\ShopNest-API-Automation\.claude\commands\api-test.md</code> (it lives in the API automation repo because that is where the API Cucumber tests run; the UI framework is a different repo)</p>
+
+<h3>What it is, in plain words</h3>
+<p>A smaller version of our MCP API tools, in one file. You name a story or a spec. The agent finds the endpoints, decides what is worth testing on each one, writes the Cucumber API tests, runs them against the real running API, sorts any failures by cause, and saves a record that the UI-gap agent can read.</p>
+<p>Left out on purpose: Postman collections, Java and Python frameworks, HAR files, the saved project profile, and everything that talked to SpurQuality.</p>
+
+<h3>How to use it</h3>
+<ol>
+  <li>Open Claude Code in <code>D:\Frameworks\ShopNest-API-Automation</code>. Give it access to the sibling folder too (<code>--add-dir ..\ShopNest</code>), because the shared <code>qa-shared/</code> folder lives there.</li>
+  <li>Start the ShopNest server so the API answers on <code>http://localhost:5000/api</code> (<code>npm start</code> in <code>ShopNest/server</code>).</li>
+  <li>Ask: <code>/api-test SHOP-ST-012</code>. It looks for the spec in <code>qa-shared/api-doc/</code> first (written by <code>/implement-story</code>), then in this repo's <code>api-doc/</code> (where <code>order-history.openapi.yaml</code> already is).</li>
+</ol>
+
+<h3>The phases</h3>
+<ol class="steps">
+  <li><b>Ready check</b>Looks at what is already uncommitted in the repo, so it never overwrites existing scenarios. It does not need the API running: planning and writing work without the server, and the API is only checked right before the run (step 5). This framework never opens a browser and already has an <code>ApiClient.js</code> with a table of named endpoints, so nothing needs setting up.</li>
+  <li><b>Discover</b>Finds the endpoints from the story and the matching spec (first in <code>qa-shared/api-doc/</code>, which <code>/implement-story</code> writes, then in this repo's <code>api-doc/</code>), then the server routes, then what you named. If more than one spec could apply (for example order history and wishlist) or it picked one you did not name, it asks which one before using it. A missing story file does not stop it: it carries on from the spec and says that no criteria were mapped. It also checks each endpoint against the running server, and an endpoint that the spec lists but the server does not serve is reported as a real gap.</li>
+  <li><b>Decide what to test</b>Per endpoint it picks from seven kinds of check using fixed rules, not guesses: happy path, equivalence (one example from each class of input the API should treat the same way, such as a value below, inside and above an allowed range), negative, boundary, auth bypass, IDOR (another user's data), mass assignment (extra hidden fields). Order history needs a login token, so auth bypass and IDOR apply there. The wishlist is anonymous, so they are skipped for it and the summary says so. Already-covered endpoints are skipped. <b>Then it prints every planned test case in the chat</b> as a table (endpoint, kind, test case, input, expected result, criterion) before it writes anything, and keeps going without waiting.</li>
+  <li><b>Write</b>Adds scenarios to the module's feature file and test data file, reusing the framework's existing steps (send request using test data, check status, check response time, check schema, and so on). New endpoints are added to the table in <code>ApiClient.js</code>. Every scenario has <code>@Api</code> and ends its name with the criterion it proves, like <code>(AC3)</code>. It never invents a <code>SHOP-TC</code> id. One known gap: the shared request step cannot send an <code>Authorization</code> header, so for login-protected endpoints the agent asks first, then adds an optional <code>headers</code> field that existing scenarios ignore.</li>
+  <li><b>Run</b>A dry run first to catch missing or duplicate steps, then the real run of only the <code>@Api</code> scenarios. A run that matches zero scenarios is reported as a problem, not a pass. The final message shows the same table again with the real status and time of each test.</li>
+  <li><b>Failures</b>Each failure is put in one group: schema, slow response, auth, environment down, wrong value, or unknown. The order of checks matters, because a slow-response message also contains the word "expected". A stale test is fixed. A real API bug stays failing and is reported. A slow-response limit is never loosened just to pass.</li>
+  <li><b>Record</b>Saves every API scenario to <code>qa-shared/tests/&lt;STORY-ID&gt;.api.json</code> and checks names are unique and counts match.</li>
+</ol>
+
+<h3>What one API record looks like</h3>
+<pre>{
+  "id": "src/features/ShopNestOrders.feature::Verify GET /orders requires a token (auth_bypass) (AC3)",
+  "layer": "api",
+  "storyId": "SHOP-ST-012",
+  "endpoint": "GET /api/orders",
+  "bucket": "auth_bypass",
+  "covers": ["AC3"],
+  "expectedStatus": 401,
+  "level": "http",
+  "status": "passed",
+  "durationMs": 41
+}</pre>
+<p>Same fields as the unit record, plus <code>endpoint</code>, <code>bucket</code> and <code>expectedStatus</code>. <code>level</code> is always <code>http</code> because these tests call the real API. Unit tests that fake the server are not counted as API proof by the gap agent.</p>
+
+<div class="note">
+<b>Known open points</b>
+<ul>
+  <li>First run on SHOP-ST-012 is recorded in <code>qa-shared/tests/SHOP-ST-012.api.json</code>: 24 scenarios, all passed. None of the 24 carries an <code>(ACn)</code> tag in its name yet, so the gap agent matches them by meaning.</li>
+  <li>The repo already has uncommitted changes (modified features and test data, a moved spec). The agent adds next to them and never rewrites existing scenarios, so commit or review those first if you want a clean diff.</li>
+  <li><code>ShopNest/server/routes</code> has no wishlist route, while this repo already has wishlist scenarios. The agent reports any spec-vs-server gap it finds instead of hiding it.</li>
+  <li>The agent writes into two repos (this one and ShopNest's <code>qa-shared/</code>). Claude Code must be allowed to read and write the sibling folder.</li>
+</ul>
+</div>
+
+<h2>UI-gap agent</h2>
+<p><b>File:</b> <code>D:\Frameworks\ShopNest-AI-Automation-Framework\.claude\commands\ui-gap.md</code> (in the UI framework repo; UI scope only)</p>
+
+<h3>What it is, in plain words</h3>
+<p>UI tests are the slowest and most fragile, so we want as few as possible. This agent looks at a story, looks at the unit and API tests that already exist for it, and works out which acceptance criteria are already proved lower down. Whatever is left becomes suggested end-to-end UI test cases, as few as the criteria truly need and no fixed limit. It only advises. It never writes or changes a test.</p>
+
+<h3>How to use it</h3>
+<ol>
+  <li>Put the story in <code>qa-shared/story/SHOP-ST-012.md</code> in the ShopNest app repo. Acceptance criteria are welcome but not required.</li>
+  <li>Run the Dev agent and the API agent for the story first, so their records exist in <code>qa-shared/tests/</code>. If one is missing, the gap agent says so and carries on.</li>
+  <li>Open Claude Code in <code>D:\Frameworks\ShopNest-AI-Automation-Framework</code> with <code>--add-dir ..\ShopNest</code>.</li>
+  <li>Ask: <code>/ui-gap SHOP-ST-012</code>.</li>
+</ol>
+
+<h3>The steps</h3>
+<ol class="steps">
+  <li><b>Read the story</b>Uses the story's acceptance criteria if it has them. If it has none, it turns the story text into testable statements and marks every one "inferred". It also marks each as <i>ui only</i> (about what the user sees) or <i>logic</i> (a rule or data).</li>
+  <li><b>Read what exists</b>The unit and API records (passing tests only) and the UI scenarios already in this repo.</li>
+  <li><b>Match tests to criteria</b>For each criterion it makes a short list of up to 4 candidate tests, then decides itself whether each one really proves the criterion. A test with <code>(AC1)</code> in its name is always considered first. If it is not sure, the test does not count.</li>
+  <li><b>Verdict per criterion</b>Covered by unit, by API, by an existing UI test, or not covered. Always the cheapest layer that proves it.</li>
+  <li><b>Suggest the UI test cases</b>Suggested test cases come in two kinds. <b>Needed</b>: covers a criterion nothing proves yet. <b>Recommended</b>: covers a criterion backed only by component tests with a faked server, so the real screen is never run end to end (flagged UI risk). There is no maximum. A new test case starts only when the criteria need a different user, data or flow (for example an account with no orders). A UI-risk criterion that fits naturally on a needed test case rides along as an extra check instead of getting its own. A fully covered criterion never goes into a test case.</li>
+  <li><b>Show it in chat</b>A test pyramid drawn as text (UI at the top, API in the middle, Unit at the base, each with its test count and how many criteria it proves), a table with one line per criterion in plain words (covered by Unit, API, UI or Nothing yet), a short legend that names each proving test by a label like U1 or A3, and the suggested UI test cases.</li>
+  <li><b>Save it</b>Writes <code>qa-shared/gap/&lt;STORY-ID&gt;-gap.md</code> and <code>-gap.json</code>. The Web agent will read the JSON to write the UI tests.</li>
+</ol>
+
+<h3>Counting rules</h3>
+<ul>
+  <li>An API test can never prove something that is only visible on screen.</li>
+  <li>A test that fakes the server (<code>mocked</code>) does not count as API proof.</li>
+  <li>A UI component unit test can prove an on-screen criterion, but it is flagged <b>UI risk</b>, because nothing then checks the real screen end to end.</li>
+  <li>Failed or skipped tests prove nothing.</li>
+  <li>A criterion proved at several layers is counted in each, so the layer counts can add up to more than the total.</li>
+</ul>
+
+<div class="note">
+<b>Known open points</b>
+<ul>
+  <li>Run on SHOP-ST-012. Matching tests to criteria is a judgement made by reading names and functions, not a proof, so a wrong match is possible. Names ending in <code>(ACn)</code> are the reliable link.</li>
+  <li>Today <code>covers</code> is filled for 10 of the 96 unit tests and none of the 24 API tests, because most were written before the story file existed. The agent matches by meaning until the next run of the Dev and API commands tags them.</li>
+  <li>The shared folder is found through <code>QA_SHARED_DIR</code>, then <code>../ShopNest/qa-shared</code>, then any sibling folder containing <code>qa-shared</code>. The API agent still uses the fixed <code>../ShopNest</code> path.</li>
+</ul>
+</div>
+
+<h2>Web agents (two files)</h2>
+<p><b>Files:</b> <code>D:\Frameworks\ShopNest-AI-Automation-Framework\.claude\commands\web-generate-test.md</code> and <code>web-automate-test.md</code> (UI framework repo). They are two files on purpose: the first decides <i>what</i> to test, the second does the work.</p>
+
+<h3>Agent 1: web-generate-test (what to test)</h3>
+<p>Reads <code>qa-shared/gap/&lt;STORY-ID&gt;-gap.json</code> and writes one full UI test case for each test case the gap agent suggested. <b>Only those.</b> It never creates a test case from the story text or from its own ideas. If the gap file does not exist it tells you to run the gap agent first.</p>
+<ol class="steps">
+  <li><b>Read the gap result</b>If there are no suggested test cases it says no new UI test is needed and stops.</li>
+  <li><b>Choose</b>Needed ones are always generated. Recommended ones (UI-risk criteria) are your choice: it asks you which to take, unless you already said.</li>
+  <li><b>Expand each suggested test case</b>Name with its criteria, preconditions, numbered steps, the expected result on the step where it can be seen, and the test data needed. No selectors, no code, no invented ids.</li>
+  <li><b>Print them in chat</b>A table (test case, flow, expected, covers, priority) like the API agent, then the full steps of each. It prints before saving and does not wait for approval.</li>
+  <li><b>Save</b>Writes <code>qa-shared/tests/&lt;STORY-ID&gt;.ui.json</code> with <code>status: designed</code>. Upserts by id, so a re-run never duplicates and never overwrites a result the second agent already filled in.</li>
+</ol>
+
+<h3>Agent 2: web-automate-test (the work)</h3>
+<p>Takes the designed test cases and does four jobs in order.</p>
+<ol class="steps">
+  <li><b>Explore (locators)</b>First reads the app's React source for its <code>data-testid</code> values, then confirms each in the live app using the <b>Playwright MCP</b> browser tools (the <code>Playwright</code> server already enabled in this repo's <code>.mcp.json</code>). The browser stays open, so it walks the test case flow once, screen by screen. The page snapshot does not show <code>data-testid</code>, so it checks each selector with <code>browser_evaluate</code>, and every chosen selector must match exactly one element. This is the only place MCP is used: running the tests is always <code>npm test</code>. There is no script fallback: if the Playwright MCP tools are missing when the agent starts, it stops before writing anything and asks you to check <code>/mcp</code> and run it again. Order of preference: <code>data-testid</code>, stable id, unique role or label. Never positional or long XPath selectors. Elements without a <code>data-testid</code> are listed so the app team can add one.</li>
+  <li><b>Automate</b>Writes the locator JSON, the page object, the feature, the test data and any new steps, in this framework's style and reusing its existing steps. Two framework rules it follows: a locator file is only found if a page class with the same name exists, and locator keys must be unique across all files. It never changes existing keys or scenarios.</li>
+  <li><b>Execute</b>Dry run first, then runs only this story's scenarios (a browser window opens, as configured). Failures are sorted into environment, locator, data/setup, assertion, code. A stale locator is re-explored and fixed. A real app bug stays failing and is reported. An expected value is never changed just to pass.</li>
+  <li><b>HTML report</b>Builds <code>reports/ui-test-report-&lt;STORY-ID&gt;.html</code> from the run: summary, every test case with its steps and status, failure messages, and the step screenshots embedded in the page. It is self-contained. The framework's own <code>reports/cucumber-report.html</code> is still produced as before.</li>
+</ol>
+<p>Last, it saves the real status and duration of each test case back into the same <code>ui.json</code> and prints the table with results.</p>
+
+<h3>How to use them</h3>
+<ol>
+  <li>Run the Dev, API and gap agents first, so <code>qa-shared/gap/SHOP-ST-012-gap.json</code> exists.</li>
+  <li>Open Claude Code in <code>D:\Frameworks\ShopNest-AI-Automation-Framework</code> with <code>--add-dir ..\ShopNest</code>.</li>
+  <li>Ask: <code>/web-generate-test SHOP-ST-012</code>. Look at the test cases it prints.</li>
+  <li>Start the ShopNest client (<code>http://localhost:5173</code>) and server (<code>http://localhost:5000</code>).</li>
+  <li>Ask: <code>/web-automate-test SHOP-ST-012</code>.</li>
+</ol>
+
+<div class="note">
+<b>Known open points</b>
+<ul>
+  <li>Both ran once on SHOP-ST-012, before they became slash commands: one UI test case (AC1, AC2) was generated, automated and passed in about 22 seconds, and <code>reports/ui-test-report-SHOP-ST-012.html</code> was written. The second suggested test case, a user with no orders (AC4), has no record yet. The slash-command versions have not been run.</li>
+  <li>The explore phase uses Playwright MCP, so the web-automate-test agent is the one exception to "no MCP". The tool names in its <code>tools:</code> line (<code>mcp__Playwright__browser_*</code>) follow the current <code>@playwright/mcp</code>. If your installed version names a tool differently, that tool will not be allowed. Check <code>/mcp</code> in Claude Code if exploration cannot click or type.</li>
+  <li>The latest gap result has 0 needed and 2 recommended UI test cases, so agent 1 will ask which recommended ones to generate.</li>
+  <li>A user with no orders is created through the app's own signup API during the test. That needs a new <code>apiBaseURL</code> key in <code>QA.json</code>, which the agent asks about before adding.</li>
+  <li>The framework opens a visible browser (<code>headless: false</code>, <code>slowMo: 300</code> in <code>QA.json</code>). The agents do not change that.</li>
+</ul>
+</div>
+
+<h2>Changelog</h2>
+<div class="tablewrap">
+<table>
+  <tr><th>Date</th><th>Change</th></tr>
+  <tr><td>2026-10-07</td><td>Page brought up to date with what is on disk: <code>/api-test</code> now documented as reading <code>qa-shared/api-doc/</code> first, and the status table and open points now say which commands have been run (API: 24 scenarios passed, UI gap and both web commands run on SHOP-ST-012, one UI test case passed) instead of "not yet tried".</td></tr>
+  <tr><td>2026-10-07</td><td>Dev command: the seven test case types are now written out (happy_path, equivalence, boundary, negative, condition, error_handling, parameter_use) with the rule for when each applies. Step 2 became "Plan the test cases by type" and prints the planned cases in chat before any file is written, like the API command. Each test record has a new <code>type</code> field.</td></tr>
+  <tr><td>2026-10-07</td><td>New command <code>/implement-story</code> in the ShopNest repo: asks which story, reads it from <code>qa-shared/story/</code>, implements it, saves the OpenAPI spec of any new API to <code>qa-shared/api-doc/</code>, asks which branch to raise the PR against, then raises it. <code>/api-test</code> now looks in <code>qa-shared/api-doc/</code> first.</td></tr>
+  <tr><td>2026-10-07</td><td>All five agents converted to <b>slash commands</b> in each repo's <code>.claude/commands/</code> (<code>/dev-unit</code>, <code>/api-test</code>, <code>/ui-gap</code>, <code>/web-generate-test</code>, <code>/web-automate-test</code>). Reason: as subagents, the main session summarised their output (the pyramid was lost), the question popup and Playwright MCP were not reliably available to them. Frontmatter is now <code>description</code>, <code>argument-hint</code> and <code>allowed-tools</code>; the story id comes from <code>$ARGUMENTS</code>; <code>/web-automate-test</code> loads the Playwright tools with ToolSearch before it explores.</td></tr>
+  <tr><td>2026-10-07</td><td>The word "journey" is gone from all three UI agents and this page. ui-gap now suggests <b>UI test cases</b> (needed / recommended), its JSON key is <code>uiTestCases</code> (web-generate-test still reads the old <code>journeys</code> key from older gap files), and the scenario tag is <code>@UITest</code> instead of <code>@Journey</code>.</td></tr>
+  <tr><td>2026-10-07</td><td>Dev agent written. This page created.</td></tr>
+  <tr><td>2026-10-07</td><td>API agent written in the framework repo. Status table and API section added. Page recreated after it went missing from <code>docs/</code>.</td></tr>
+  <tr><td>2026-10-07</td><td>API agent moved from the UI framework repo to <code>ShopNest-API-Automation</code> (the correct repo) and rewritten for it: reuses its existing steps, <code>ApiClient.js</code> endpoint table and <code>api-doc/</code> specs; no browser hook change needed.</td></tr>
+  <tr><td>2026-10-07</td><td>web-automate-test: removed the Node-script fallback. Two runs explored with scripts because the Playwright MCP server was briefly disconnected when the agent started (a subagent's tools are fixed at start). Now it checks for the Playwright tools first and stops with a clear message if they are missing. It also may not write any locator before every selector is confirmed live.</td></tr>
+  <tr><td>2026-10-07</td><td>web-automate-test: the explore phase now uses the Playwright MCP browser tools (the repo's own <code>Playwright</code> server) instead of replaying Node scripts. Node script kept only as a fallback. MCP is allowed in Phase 1 only.</td></tr>
+  <tr><td>2026-10-07</td><td>Web agents written as two files in the UI framework repo: <code>web-generate-test</code> (test cases only for the gap-suggested journeys, printed in chat) and <code>web-automate-test</code> (explore locators with Playwright, automate, execute, HTML report).</td></tr>
+  <tr><td>2026-10-07</td><td>UI-gap agent: the pyramid is back as a drawn text pyramid, replacing the "Coverage by layer" table. The criteria table and the U1/A1 legend stay.</td></tr>
+  <tr><td>2026-10-07</td><td>UI-gap agent: chat output made neater. The word "pyramid" is gone (now "Coverage by layer"), tables use plain words instead of codes like <code>unit_covered</code>, and proving tests get short labels (U1, A3) with a legend.</td></tr>
+  <tr><td>2026-10-07</td><td>UI-gap agent: removed the 3-journey cap (as few as needed, no fixed limit) and split the result into Needed and Recommended journeys, after the first run on SHOP-ST-012 gave one journey and left two UI-risk criteria unmentioned.</td></tr>
+  <tr><td>2026-10-07</td><td>UI-gap agent written in the UI framework repo (UI scope only). Reads the story and the unit/API records, writes <code>qa-shared/gap/</code>.</td></tr>
+  <tr><td>2026-10-07</td><td>API agent fix: it used to stop at the first check when the API was down, before asking about the source or showing any test case. The API check moved to just before the run, and the "which spec?" question now comes first.</td></tr>
+  <tr><td>2026-10-07</td><td>API agent: added the equivalence-partitioning bucket and a rule to always print the test cases in chat (planned table before writing, results table at the end).</td></tr>
+</table>
+</div>
+
+</main>
+</body>
+</html>
