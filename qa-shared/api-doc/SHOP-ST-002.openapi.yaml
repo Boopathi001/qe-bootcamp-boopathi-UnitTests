@@ -1,0 +1,121 @@
+openapi: 3.0.3
+info:
+  title: ShopNest Wishlist API
+  version: 1.0.0
+  description: |
+    Wishlist module (SHOP-ST-002). Lets a shopper, logged in or not, save
+    products for later. Wishlists are keyed by the client-generated sessionId
+    and held in memory, so they are lost when the server restarts.
+servers:
+  - url: http://localhost:5000
+    description: Local development (PORT env var overrides 5000)
+tags:
+  - name: Wishlist
+paths:
+  /api/wishlist/{sessionId}:
+    parameters:
+      - $ref: "#/components/parameters/SessionId"
+    get:
+      tags: [Wishlist]
+      operationId: getWishlist
+      summary: List the products saved for a session
+      description: An unknown session returns an empty list.
+      responses:
+        "200":
+          $ref: "#/components/responses/Wishlist"
+  /api/wishlist/{sessionId}/add:
+    parameters:
+      - $ref: "#/components/parameters/SessionId"
+    post:
+      tags: [Wishlist]
+      operationId: addToWishlist
+      summary: Save a product to the wishlist
+      description: Adding a product that is already saved changes nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WishlistItemRequest"
+      responses:
+        "200":
+          $ref: "#/components/responses/Wishlist"
+        "400":
+          description: The product does not exist, or productId is missing or not an integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/wishlist/{sessionId}/remove:
+    parameters:
+      - $ref: "#/components/parameters/SessionId"
+    post:
+      tags: [Wishlist]
+      operationId: removeFromWishlist
+      summary: Remove a product from the wishlist
+      description: Removing a product that is not saved returns the unchanged list.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WishlistRemoveRequest"
+      responses:
+        "200":
+          $ref: "#/components/responses/Wishlist"
+components:
+  parameters:
+    SessionId:
+      name: sessionId
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    Wishlist:
+      description: The session's wishlist, in the order products were added
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [items]
+            properties:
+              items:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+  schemas:
+    WishlistItemRequest:
+      type: object
+      required: [productId]
+      properties:
+        productId:
+          type: integer
+    WishlistRemoveRequest:
+      type: object
+      description: Not validated. A missing or unknown productId leaves the list unchanged.
+      properties:
+        productId:
+          type: integer
+    Product:
+      type: object
+      required: [id, name, category, price, description, image]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+        price:
+          type: number
+        description:
+          type: string
+        image:
+          type: string
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string

@@ -6,6 +6,7 @@ playwright-report/
 .vitest-cache/
 .env
 *.log
+package-lock.json
 
 # SpurQuality — contains a live credential
 .vscode/mcp.json

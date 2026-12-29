@@ -6,11 +6,13 @@ import { showToast } from "../utils/toast.js";
 import { flyToCart } from "../utils/flyToCart.js";
 import ReviewsSection from "../components/ReviewsSection.jsx";
 import RatingBadge from "../components/RatingBadge.jsx";
+import { useWishlist } from "../utils/useWishlist.js";
 import { notifyCartChanged, nextCartSeq } from "../utils/cartEvents.js";
 
 export default function ProductDetail() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
+  const wishlist = useWishlist();
 
   useEffect(() => {
     getProduct(id).then(setProduct).catch(() => setProduct(null));
@@ -39,6 +41,14 @@ export default function ProductDetail() {
           <RatingBadge averageRating={product.averageRating} reviewCount={product.reviewCount} testId="pdp-rating" />
           <p className="price">${product.price}</p>
           <button data-testid="pdp-add-to-cart" onClick={handleAdd}>Add to cart</button>
+          <button
+            type="button"
+            className="wishlist-btn"
+            data-testid="pdp-wishlist-toggle"
+            onClick={() => wishlist.toggle(product.id)}
+          >
+            {wishlist.isSaved(product.id) ? "Remove from wishlist" : "Add to wishlist"}
+          </button>
         </div>
       </div>
       <ReviewsSection
