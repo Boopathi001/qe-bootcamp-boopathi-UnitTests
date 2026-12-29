@@ -5,6 +5,7 @@ import { getSessionId } from "../utils/session.js";
 import { showToast } from "../utils/toast.js";
 import { flyToCart } from "../utils/flyToCart.js";
 import RatingBadge from "../components/RatingBadge.jsx";
+import { useWishlist } from "../utils/useWishlist.js";
 import { notifyCartChanged, nextCartSeq } from "../utils/cartEvents.js";
 
 const CATEGORIES = [
@@ -18,6 +19,7 @@ export default function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [category, setCategory] = useState(searchParams.get("category") || "");
+  const wishlist = useWishlist();
 
   useEffect(() => {
     getProducts(category).then(setProducts).catch(() => setProducts([]));
@@ -77,6 +79,16 @@ export default function Home() {
               <Link to={`/product/${product.id}`}>
                 <img src={product.image} alt={product.name} />
               </Link>
+              <button
+                type="button"
+                className={`wishlist-toggle${wishlist.isSaved(product.id) ? " active" : ""}`}
+                data-testid={`wishlist-toggle-${product.id}`}
+                aria-label={`${wishlist.isSaved(product.id) ? "Remove" : "Add"} ${product.name} ${wishlist.isSaved(product.id) ? "from" : "to"} wishlist`}
+                aria-pressed={wishlist.isSaved(product.id)}
+                onClick={() => wishlist.toggle(product.id)}
+              >
+                {wishlist.isSaved(product.id) ? "\u2665" : "\u2661"}
+              </button>
               <div className="product-card-body">
                 <Link to={`/product/${product.id}`}>{product.name}</Link>
                 <RatingBadge

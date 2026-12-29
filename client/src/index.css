@@ -902,3 +902,47 @@ textarea:focus {
   border-radius: 6px;
   padding: 8px 10px;
 }
+
+/* Wishlist */
+.product-card {
+  position: relative;
+}
+
+.wishlist-toggle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+  background: #fff;
+  color: #666;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.wishlist-toggle.active {
+  color: var(--accent);
+}
+
+.product-detail button.wishlist-btn {
+  margin-left: 10px;
+  background: var(--ink);
+}
+
+.wishlist-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cart-list button.wishlist-move {
+  background: var(--ink);
+}
+
+.cart-list button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

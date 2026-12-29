@@ -56,6 +56,20 @@ export const checkout = (sessionId, coupon) =>
     body: JSON.stringify({ coupon })
   });
 
+export const getWishlist = (sessionId) => request(`/wishlist/${sessionId}`);
+
+export const addToWishlist = (sessionId, productId) =>
+  request(`/wishlist/${sessionId}/add`, {
+    method: "POST",
+    body: JSON.stringify({ productId })
+  });
+
+export const removeFromWishlist = (sessionId, productId) =>
+  request(`/wishlist/${sessionId}/remove`, {
+    method: "POST",
+    body: JSON.stringify({ productId })
+  });
+
 export const getReviews = (productId) => request(`/products/${productId}/reviews`);
 
 export const submitReview = (productId, { rating, text }, token) =>

@@ -11,6 +11,7 @@ import Checkout from "./pages/Checkout.jsx";
 import Contact from "./pages/Contact.jsx";
 import About from "./pages/About.jsx";
 import Orders from "./pages/Orders.jsx";
+import Wishlist from "./pages/Wishlist.jsx";
 import OrderDetail from "./pages/OrderDetail.jsx";
 import RequireLogin from "./components/RequireLogin.jsx";
 import Footer from "./components/Footer.jsx";
@@ -65,6 +66,7 @@ export default function App() {
           <Link to="/" data-testid="nav-home-link">Home</Link>
           <Link to="/contact" data-testid="nav-contact">Contact</Link>
           <Link to="/about" data-testid="nav-about">About Us</Link>
+          <Link to="/wishlist" data-testid="nav-wishlist">Wishlist</Link>
           <Link to="/cart" data-testid="nav-cart" className="nav-cart-link">
             <svg className="cart-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
               <path
@@ -109,6 +111,7 @@ export default function App() {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/about" element={<About />} />

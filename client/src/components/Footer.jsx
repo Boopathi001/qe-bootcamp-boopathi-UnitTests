@@ -27,6 +27,7 @@ export default function Footer() {
           <Link to="/about" data-testid="footer-about">About Us</Link>
           <Link to="/contact" data-testid="footer-contact">Contact</Link>
           <Link to="/cart">Cart</Link>
+          <Link to="/wishlist" data-testid="footer-wishlist">Wishlist</Link>
         </div>
 
         <div>
