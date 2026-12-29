@@ -1,2470 +1,1272 @@
 {
-  "email": "rutuja.raut@spurqlabs.com",
+  "email": "",
   "projectName": "ShopNest",
   "folder": "Unit",
   "sourceMode": "inline",
   "storyId": [
-    "SHOP-ST-012"
+    "SHOP-ST-002"
   ],
   "testCases": [
     {
-      "testKey": "24677ed9c54ac100",
+      "testKey": "7ca2472d098848d9",
       "ordinal": "TC_0001",
-      "testName": "persists a logged-in order with items, discount and coupon (AC1)",
-      "module": "orders routes / checkout persistence",
-      "description": "checkout persistence > persists a logged-in order with items, discount and coupon (AC1)",
+      "testName": "GET returns an empty wishlist for a new session",
+      "module": "wishlist routes",
+      "description": "wishlist routes > GET returns an empty wishlist for a new session",
       "testSource": {
         "mode": "inline",
-        "testFile": "server/tests/orders.api.test.js",
+        "testFile": "server/tests/wishlist.routes.test.js",
         "suitePath": [
-          "checkout persistence"
+          "wishlist routes"
         ],
-        "sourceFile": "server/routes/orders.js"
+        "sourceFile": "server/routes/wishlist.js"
       },
-      "tags": [
-        "AC1"
-      ],
+      "tags": [],
       "caseType": "unit",
-      "storyId": "SHOP-ST-012"
+      "storyId": "SHOP-ST-002"
     },
     {
-      "testKey": "5d2dfc3c1b215b61",
+      "testKey": "8f970cdb5ea77b6a",
       "ordinal": "TC_0002",
-      "testName": "does not persist guest checkouts (AC3)",
-      "module": "orders routes / checkout persistence",
-      "description": "checkout persistence > does not persist guest checkouts (AC3)",
+      "testName": "add returns the saved product with name, price and image (AC4)",
+      "module": "wishlist routes",
+      "description": "wishlist routes > add returns the saved product with name, price and image (AC4)",
       "testSource": {
         "mode": "inline",
-        "testFile": "server/tests/orders.api.test.js",
+        "testFile": "server/tests/wishlist.routes.test.js",
         "suitePath": [
-          "checkout persistence"
+          "wishlist routes"
         ],
-        "sourceFile": "server/routes/orders.js"
+        "sourceFile": "server/routes/wishlist.js"
       },
       "tags": [
-        "AC3"
+        "AC4"
       ],
       "caseType": "unit",
-      "storyId": "SHOP-ST-012"
+      "storyId": "SHOP-ST-002"
     },
     {
-      "testKey": "91fbbb24e25209a4",
+      "testKey": "df8f3f10b6fdfd7c",
       "ordinal": "TC_0003",
-      "testName": "treats an invalid token as a guest checkout",
-      "module": "orders routes / checkout persistence",
-      "description": "checkout persistence > treats an invalid token as a guest checkout",
+      "testName": "adding the same product twice keeps one entry (AC8)",
+      "module": "wishlist routes",
+      "description": "wishlist routes > adding the same product twice keeps one entry (AC8)",
       "testSource": {
         "mode": "inline",
-        "testFile": "server/tests/orders.api.test.js",
+        "testFile": "server/tests/wishlist.routes.test.js",
         "suitePath": [
-          "checkout persistence"
+          "wishlist routes"
         ],
-        "sourceFile": "server/routes/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "7eafee117bd1ca8d",
-      "ordinal": "TC_0004",
-      "testName": "does not persist when the coupon is invalid",
-      "module": "orders routes / checkout persistence",
-      "description": "checkout persistence > does not persist when the coupon is invalid",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.api.test.js",
-        "suitePath": [
-          "checkout persistence"
-        ],
-        "sourceFile": "server/routes/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "99f6ea57eee6b97a",
-      "ordinal": "TC_0005",
-      "testName": "generates unique order ids for rapid checkouts",
-      "module": "orders routes / checkout persistence",
-      "description": "checkout persistence > generates unique order ids for rapid checkouts",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.api.test.js",
-        "suitePath": [
-          "checkout persistence"
-        ],
-        "sourceFile": "server/routes/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "9d7d2c9ae28d390a",
-      "ordinal": "TC_0006",
-      "testName": "requires authentication",
-      "module": "orders routes / checkout persistence",
-      "description": "GET /api/orders > requires authentication",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.api.test.js",
-        "suitePath": [
-          "GET /api/orders"
-        ],
-        "sourceFile": "server/routes/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "68b436690f1a7920",
-      "ordinal": "TC_0007",
-      "testName": "returns an empty list for a user with no orders (AC4)",
-      "module": "orders routes / checkout persistence",
-      "description": "GET /api/orders > returns an empty list for a user with no orders (AC4)",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.api.test.js",
-        "suitePath": [
-          "GET /api/orders"
-        ],
-        "sourceFile": "server/routes/orders.js"
+        "sourceFile": "server/routes/wishlist.js"
       },
       "tags": [
-        "AC4"
+        "AC8"
       ],
       "caseType": "unit",
-      "storyId": "SHOP-ST-012"
+      "storyId": "SHOP-ST-002"
     },
     {
-      "testKey": "0eb10382af14ed56",
-      "ordinal": "TC_0008",
-      "testName": "lists orders newest-first with summary fields (AC1)",
-      "module": "orders routes / checkout persistence",
-      "description": "GET /api/orders > lists orders newest-first with summary fields (AC1)",
+      "testKey": "c55e118ff2b69e93",
+      "ordinal": "TC_0004",
+      "testName": "add rejects an unknown product with 400 and keeps the list (AC9)",
+      "module": "wishlist routes",
+      "description": "wishlist routes > add rejects an unknown product with 400 and keeps the list (AC9)",
       "testSource": {
         "mode": "inline",
-        "testFile": "server/tests/orders.api.test.js",
+        "testFile": "server/tests/wishlist.routes.test.js",
         "suitePath": [
-          "GET /api/orders"
+          "wishlist routes"
         ],
-        "sourceFile": "server/routes/orders.js"
+        "sourceFile": "server/routes/wishlist.js"
+      },
+      "tags": [
+        "AC9"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "6a420f54187ca7a6",
+      "ordinal": "TC_0005",
+      "testName": "add without a request body returns 400",
+      "module": "wishlist routes",
+      "description": "wishlist routes > add without a request body returns 400",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.routes.test.js",
+        "suitePath": [
+          "wishlist routes"
+        ],
+        "sourceFile": "server/routes/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "add1f8af7987ca39",
+      "ordinal": "TC_0006",
+      "testName": "remove deletes only the targeted product",
+      "module": "wishlist routes",
+      "description": "wishlist routes > remove deletes only the targeted product",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.routes.test.js",
+        "suitePath": [
+          "wishlist routes"
+        ],
+        "sourceFile": "server/routes/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "fdc1fa22dc487d17",
+      "ordinal": "TC_0007",
+      "testName": "remove of a non-member returns 200 and the unchanged list (AC10)",
+      "module": "wishlist routes",
+      "description": "wishlist routes > remove of a non-member returns 200 and the unchanged list (AC10)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.routes.test.js",
+        "suitePath": [
+          "wishlist routes"
+        ],
+        "sourceFile": "server/routes/wishlist.js"
+      },
+      "tags": [
+        "AC10"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "fd9071c79efdf28a",
+      "ordinal": "TC_0008",
+      "testName": "remove without a request body changes nothing",
+      "module": "wishlist routes",
+      "description": "wishlist routes > remove without a request body changes nothing",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.routes.test.js",
+        "suitePath": [
+          "wishlist routes"
+        ],
+        "sourceFile": "server/routes/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "e490e513cf0fa499",
+      "ordinal": "TC_0009",
+      "testName": "each session sees only its own items (AC11)",
+      "module": "wishlist routes",
+      "description": "wishlist routes > each session sees only its own items (AC11)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.routes.test.js",
+        "suitePath": [
+          "wishlist routes"
+        ],
+        "sourceFile": "server/routes/wishlist.js"
+      },
+      "tags": [
+        "AC11"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "ca95f12ee5982ee4",
+      "ordinal": "TC_0010",
+      "testName": "adds a known product without mutating the input",
+      "module": "wishlist utils",
+      "description": "wishlist utils > adds a known product without mutating the input",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "d30fdce248d01171",
+      "ordinal": "TC_0011",
+      "testName": "ignores a product that is already saved (AC8)",
+      "module": "wishlist utils",
+      "description": "wishlist utils > ignores a product that is already saved (AC8)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [
+        "AC8"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "4f7fbdc429eabcad",
+      "ordinal": "TC_0012",
+      "testName": "throws for an unknown product id (AC9)",
+      "module": "wishlist utils",
+      "description": "wishlist utils > throws for an unknown product id (AC9)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [
+        "AC9"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "2fc5fabb756f7b1c",
+      "ordinal": "TC_0013",
+      "testName": "rejects the non-integer product id \"1\"",
+      "module": "wishlist utils",
+      "description": "wishlist utils > rejects the non-integer product id \"1\"",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "4ffd19e58e08be88",
+      "ordinal": "TC_0014",
+      "testName": "rejects the non-integer product id 1.5",
+      "module": "wishlist utils",
+      "description": "wishlist utils > rejects the non-integer product id 1.5",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "7fbd5891eb7e3531",
+      "ordinal": "TC_0015",
+      "testName": "rejects the non-integer product id NaN",
+      "module": "wishlist utils",
+      "description": "wishlist utils > rejects the non-integer product id NaN",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "a5c65dede74becf1",
+      "ordinal": "TC_0016",
+      "testName": "rejects the non-integer product id null",
+      "module": "wishlist utils",
+      "description": "wishlist utils > rejects the non-integer product id null",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "0c5af3a0f1d3dc0c",
+      "ordinal": "TC_0017",
+      "testName": "rejects the non-integer product id undefined",
+      "module": "wishlist utils",
+      "description": "wishlist utils > rejects the non-integer product id undefined",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "c22d68e378638745",
+      "ordinal": "TC_0018",
+      "testName": "removes a saved product",
+      "module": "wishlist utils",
+      "description": "wishlist utils > removes a saved product",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "0d1c24b378bf7369",
+      "ordinal": "TC_0019",
+      "testName": "leaves the list unchanged when removing a non-member (AC10)",
+      "module": "wishlist utils",
+      "description": "wishlist utils > leaves the list unchanged when removing a non-member (AC10)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [
+        "AC10"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "78057b718db7f1c2",
+      "ordinal": "TC_0020",
+      "testName": "removes using a numeric string id",
+      "module": "wishlist utils",
+      "description": "wishlist utils > removes using a numeric string id",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "f320e80d04ee1d66",
+      "ordinal": "TC_0021",
+      "testName": "isInWishlist for 1 in [1] is true",
+      "module": "wishlist utils",
+      "description": "wishlist utils > isInWishlist for 1 in [1] is true",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "fc9d3631c68db1e6",
+      "ordinal": "TC_0022",
+      "testName": "isInWishlist for \"1\" in [1] is true",
+      "module": "wishlist utils",
+      "description": "wishlist utils > isInWishlist for \"1\" in [1] is true",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "f03c72055d13500d",
+      "ordinal": "TC_0023",
+      "testName": "isInWishlist for 3 in [1] is false",
+      "module": "wishlist utils",
+      "description": "wishlist utils > isInWishlist for 3 in [1] is false",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "server/tests/wishlist.utils.test.js",
+        "suitePath": [
+          "wishlist utils"
+        ],
+        "sourceFile": "server/utils/wishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "a18b93a79f88f440",
+      "ordinal": "TC_0024",
+      "testName": "getWishlist requests the session wishlist",
+      "module": "wishlist api client",
+      "description": "wishlist api client > getWishlist requests the session wishlist",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/api/wishlist.api.test.js",
+        "suitePath": [
+          "wishlist api client"
+        ],
+        "sourceFile": "client/src/api/client.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "cfc74b842cd95774",
+      "ordinal": "TC_0025",
+      "testName": "posts the product id to the wishlist add endpoint",
+      "module": "wishlist api client",
+      "description": "wishlist api client > posts the product id to the wishlist add endpoint",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/api/wishlist.api.test.js",
+        "suitePath": [
+          "wishlist api client"
+        ],
+        "sourceFile": "client/src/api/client.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "0794673e5d751b6a",
+      "ordinal": "TC_0026",
+      "testName": "posts the product id to the wishlist remove endpoint",
+      "module": "wishlist api client",
+      "description": "wishlist api client > posts the product id to the wishlist remove endpoint",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/api/wishlist.api.test.js",
+        "suitePath": [
+          "wishlist api client"
+        ],
+        "sourceFile": "client/src/api/client.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "146c3be085bd7024",
+      "ordinal": "TC_0027",
+      "testName": "addToWishlist rejects with the server error message",
+      "module": "wishlist api client",
+      "description": "wishlist api client > addToWishlist rejects with the server error message",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/api/wishlist.api.test.js",
+        "suitePath": [
+          "wishlist api client"
+        ],
+        "sourceFile": "client/src/api/client.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "15d611b77c288d83",
+      "ordinal": "TC_0028",
+      "testName": "fills the heart and shows the added toast on click (AC1)",
+      "module": "Home wishlist heart",
+      "description": "Home wishlist heart > fills the heart and shows the added toast on click (AC1)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/pages/Home.wishlist.test.jsx",
+        "suitePath": [
+          "Home wishlist heart"
+        ],
+        "sourceFile": "client/src/pages/Home.jsx"
       },
       "tags": [
         "AC1"
       ],
       "caseType": "unit",
-      "storyId": "SHOP-ST-012"
+      "storyId": "SHOP-ST-002"
     },
     {
-      "testKey": "3b1da8361590f230",
-      "ordinal": "TC_0009",
-      "testName": "only returns the caller's own orders",
-      "module": "orders routes / checkout persistence",
-      "description": "GET /api/orders > only returns the caller's own orders",
+      "testKey": "62ead074b5c691e8",
+      "ordinal": "TC_0029",
+      "testName": "returns a filled heart to outline on click (AC2)",
+      "module": "Home wishlist heart",
+      "description": "Home wishlist heart > returns a filled heart to outline on click (AC2)",
       "testSource": {
         "mode": "inline",
-        "testFile": "server/tests/orders.api.test.js",
+        "testFile": "client/src/tests/pages/Home.wishlist.test.jsx",
         "suitePath": [
-          "GET /api/orders"
+          "Home wishlist heart"
         ],
-        "sourceFile": "server/routes/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "102552e07c3d830f",
-      "ordinal": "TC_0010",
-      "testName": "requires authentication",
-      "module": "orders routes / checkout persistence",
-      "description": "GET /api/orders/:orderId > requires authentication",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.api.test.js",
-        "suitePath": [
-          "GET /api/orders/:orderId"
-        ],
-        "sourceFile": "server/routes/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "3d8deda9dcb57c5c",
-      "ordinal": "TC_0011",
-      "testName": "returns 404 for unknown orders",
-      "module": "orders routes / checkout persistence",
-      "description": "GET /api/orders/:orderId > returns 404 for unknown orders",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.api.test.js",
-        "suitePath": [
-          "GET /api/orders/:orderId"
-        ],
-        "sourceFile": "server/routes/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "1b5bffb491cd8bea",
-      "ordinal": "TC_0012",
-      "testName": "returns 404 (not 403) for another user's order",
-      "module": "orders routes / checkout persistence",
-      "description": "GET /api/orders/:orderId > returns 404 (not 403) for another user's order",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.api.test.js",
-        "suitePath": [
-          "GET /api/orders/:orderId"
-        ],
-        "sourceFile": "server/routes/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "42f46253485870e8",
-      "ordinal": "TC_0013",
-      "testName": "detail total matches the checkout confirmation (AC2)",
-      "module": "orders routes / checkout persistence",
-      "description": "GET /api/orders/:orderId > detail total matches the checkout confirmation (AC2)",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.api.test.js",
-        "suitePath": [
-          "GET /api/orders/:orderId"
-        ],
-        "sourceFile": "server/routes/orders.js"
+        "sourceFile": "client/src/pages/Home.jsx"
       },
       "tags": [
         "AC2"
       ],
       "caseType": "unit",
-      "storyId": "SHOP-ST-012"
+      "storyId": "SHOP-ST-002"
     },
     {
-      "testKey": "1214e7c0525b1e76",
-      "ordinal": "TC_0014",
-      "testName": "returns discount and normalised coupon (SAVE10 on 2 x 799)",
-      "module": "POST /:sessionId/checkout",
-      "description": "checkout response > returns discount and normalised coupon (SAVE10 on 2 x 799)",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.checkout.extra.test.js",
-        "suitePath": [
-          "checkout response"
-        ],
-        "sourceFile": "server/routes/cart.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "ebab1ab5438b03c5",
-      "ordinal": "TC_0015",
-      "testName": "returns discount 0 and null coupon when no coupon is used",
-      "module": "POST /:sessionId/checkout",
-      "description": "checkout response > returns discount 0 and null coupon when no coupon is used",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.checkout.extra.test.js",
-        "suitePath": [
-          "checkout response"
-        ],
-        "sourceFile": "server/routes/cart.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "a5534e6dcf7af614",
-      "ordinal": "TC_0016",
-      "testName": "rejects an empty cart without saving anything",
-      "module": "POST /:sessionId/checkout",
-      "description": "checkout response > rejects an empty cart without saving anything",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.checkout.extra.test.js",
-        "suitePath": [
-          "checkout response"
-        ],
-        "sourceFile": "server/routes/cart.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "dcad973d92681001",
-      "ordinal": "TC_0017",
-      "testName": "empties the cart after a successful checkout so it cannot be re-submitted",
-      "module": "POST /:sessionId/checkout",
-      "description": "checkout response > empties the cart after a successful checkout so it cannot be re-submitted",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.checkout.extra.test.js",
-        "suitePath": [
-          "checkout response"
-        ],
-        "sourceFile": "server/routes/cart.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "7567d817b31e8cfb",
-      "ordinal": "TC_0018",
-      "testName": "stores enriched line items with name, image, price and lineTotal",
-      "module": "POST /:sessionId/checkout",
-      "description": "order content snapshot > stores enriched line items with name, image, price and lineTotal",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.checkout.extra.test.js",
-        "suitePath": [
-          "order content snapshot"
-        ],
-        "sourceFile": "server/routes/cart.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "21b95768a977225a",
-      "ordinal": "TC_0019",
-      "testName": "summary itemCount is the sum of quantities, not distinct lines",
-      "module": "POST /:sessionId/checkout",
-      "description": "order content snapshot > summary itemCount is the sum of quantities, not distinct lines",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.checkout.extra.test.js",
-        "suitePath": [
-          "order content snapshot"
-        ],
-        "sourceFile": "server/routes/cart.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "dd87922264b96e94",
-      "ordinal": "TC_0020",
-      "testName": "list summaries do not leak items or userId",
-      "module": "POST /:sessionId/checkout",
-      "description": "order content snapshot > list summaries do not leak items or userId",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.checkout.extra.test.js",
-        "suitePath": [
-          "order content snapshot"
-        ],
-        "sourceFile": "server/routes/cart.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "04635a4694f53a76",
-      "ordinal": "TC_0021",
-      "testName": "rejects Bearer mock-token-999 with 401 on both endpoints",
-      "module": "POST /:sessionId/checkout",
-      "description": "authorization > rejects Bearer mock-token-999 with 401 on both endpoints",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.checkout.extra.test.js",
-        "suitePath": [
-          "authorization"
-        ],
-        "sourceFile": "server/routes/cart.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "a3aa63d020ee8cf8",
-      "ordinal": "TC_0022",
-      "testName": "rejects Bearer garbage with 401 on both endpoints",
-      "module": "POST /:sessionId/checkout",
-      "description": "authorization > rejects Bearer garbage with 401 on both endpoints",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.checkout.extra.test.js",
-        "suitePath": [
-          "authorization"
-        ],
-        "sourceFile": "server/routes/cart.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "ba6ce0a8bf9a798a",
-      "ordinal": "TC_0023",
-      "testName": "rejects mock-token-1 with 401 on both endpoints",
-      "module": "POST /:sessionId/checkout",
-      "description": "authorization > rejects mock-token-1 with 401 on both endpoints",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.checkout.extra.test.js",
-        "suitePath": [
-          "authorization"
-        ],
-        "sourceFile": "server/routes/cart.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "80846700a714ca81",
-      "ordinal": "TC_0024",
-      "testName": "two users with the same cart contents get separate histories",
-      "module": "POST /:sessionId/checkout",
-      "description": "authorization > two users with the same cart contents get separate histories",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.checkout.extra.test.js",
-        "suitePath": [
-          "authorization"
-        ],
-        "sourceFile": "server/routes/cart.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "e4fff987a69d0b78",
-      "ordinal": "TC_0025",
-      "testName": "saveOrder stores and returns the order",
-      "module": "orders data store / requireAuth",
-      "description": "orders data store > saveOrder stores and returns the order",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "orders data store"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "9db28a23eb78f800",
-      "ordinal": "TC_0026",
-      "testName": "getOrdersByUser sorts newest first",
-      "module": "orders data store / requireAuth",
-      "description": "orders data store > getOrdersByUser sorts newest first",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "orders data store"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "56333d921114e94b",
-      "ordinal": "TC_0027",
-      "testName": "breaks placedAt ties by insertion order, latest first",
-      "module": "orders data store / requireAuth",
-      "description": "orders data store > breaks placedAt ties by insertion order, latest first",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "orders data store"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "dc5805ef726290c7",
-      "ordinal": "TC_0028",
-      "testName": "getOrdersByUser only returns the given user's orders",
-      "module": "orders data store / requireAuth",
-      "description": "orders data store > getOrdersByUser only returns the given user's orders",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "orders data store"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "c92b0189fa5e7227",
-      "ordinal": "TC_0029",
-      "testName": "getOrderForUser enforces ownership",
-      "module": "orders data store / requireAuth",
-      "description": "orders data store > getOrderForUser enforces ownership",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "orders data store"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "79a596eeb9c5ddab",
+      "testKey": "09d9e9a4c5576b53",
       "ordinal": "TC_0030",
-      "testName": "clearOrders empties the store in place",
-      "module": "orders data store / requireAuth",
-      "description": "orders data store > clearOrders empties the store in place",
+      "testName": "switches the label to remove and back again (AC3)",
+      "module": "ProductDetail wishlist button",
+      "description": "ProductDetail wishlist button > switches the label to remove and back again (AC3)",
       "testSource": {
         "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
+        "testFile": "client/src/tests/pages/ProductDetail.wishlist.test.jsx",
         "suitePath": [
-          "orders data store"
+          "ProductDetail wishlist button"
         ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "c674c4b8425e5278",
-      "ordinal": "TC_0031",
-      "testName": "tolerates surrounding whitespace",
-      "module": "orders data store / requireAuth",
-      "description": "getUserIdFromAuthHeader edge cases > tolerates surrounding whitespace",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader edge cases"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "fe2d1a57dbb05e46",
-      "ordinal": "TC_0032",
-      "testName": "rejects bearer mock-token-1",
-      "module": "orders data store / requireAuth",
-      "description": "getUserIdFromAuthHeader edge cases > rejects bearer mock-token-1",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader edge cases"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "91f212fe6a89e6ae",
-      "ordinal": "TC_0033",
-      "testName": "rejects Basic mock-token-1",
-      "module": "orders data store / requireAuth",
-      "description": "getUserIdFromAuthHeader edge cases > rejects Basic mock-token-1",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader edge cases"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "7d599e977ccdb823",
-      "ordinal": "TC_0034",
-      "testName": "rejects Bearer  mock-token-1",
-      "module": "orders data store / requireAuth",
-      "description": "getUserIdFromAuthHeader edge cases > rejects Bearer  mock-token-1",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader edge cases"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "4b8b7d1fadd657ac",
-      "ordinal": "TC_0035",
-      "testName": "rejects Bearer mock-token-",
-      "module": "orders data store / requireAuth",
-      "description": "getUserIdFromAuthHeader edge cases > rejects Bearer mock-token-",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader edge cases"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "1b68ddd1bc6fd3aa",
-      "ordinal": "TC_0036",
-      "testName": "rejects Bearer mock-token--1",
-      "module": "orders data store / requireAuth",
-      "description": "getUserIdFromAuthHeader edge cases > rejects Bearer mock-token--1",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader edge cases"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "3c66877dbf13d156",
-      "ordinal": "TC_0037",
-      "testName": "rejects Bearer mock-token-0",
-      "module": "orders data store / requireAuth",
-      "description": "getUserIdFromAuthHeader edge cases > rejects Bearer mock-token-0",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader edge cases"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "a7d4ebd2b0f0025c",
-      "ordinal": "TC_0038",
-      "testName": "responds 401 and does not call next without a valid token",
-      "module": "orders data store / requireAuth",
-      "description": "requireAuth middleware > responds 401 and does not call next without a valid token",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "requireAuth middleware"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "300e3c040424b20d",
-      "ordinal": "TC_0039",
-      "testName": "sets req.userId and calls next for a valid token",
-      "module": "orders data store / requireAuth",
-      "description": "requireAuth middleware > sets req.userId and calls next for a valid token",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.data.test.js",
-        "suitePath": [
-          "requireAuth middleware"
-        ],
-        "sourceFile": "server/data/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "40feaaa93e90a576",
-      "ordinal": "TC_0040",
-      "testName": "computes the discount as subtotal - total",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "buildOrder > computes the discount as subtotal - total",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "buildOrder"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "a23d18ce523a6e75",
-      "ordinal": "TC_0041",
-      "testName": "has zero discount and null coupon when none applied",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "buildOrder > has zero discount and null coupon when none applied",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "buildOrder"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "8ec8c69cfced5857",
-      "ordinal": "TC_0042",
-      "testName": "avoids floating point noise in discount",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "buildOrder > avoids floating point noise in discount",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "buildOrder"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "dca483e7d210e186",
-      "ordinal": "TC_0043",
-      "testName": "defaults placedAt to now",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "buildOrder > defaults placedAt to now",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "buildOrder"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "92aa61bc5a2f394a",
-      "ordinal": "TC_0044",
-      "testName": "sums item quantities and exposes only list fields",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "toOrderSummary > sums item quantities and exposes only list fields",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "toOrderSummary"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "332c1b31fd2bf062",
-      "ordinal": "TC_0045",
-      "testName": "resolves a valid bearer token",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "getUserIdFromAuthHeader > resolves a valid bearer token",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "f15a2ee219e2c70a",
-      "ordinal": "TC_0046",
-      "testName": "returns null for undefined",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "getUserIdFromAuthHeader > returns null for undefined",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "bc271820b16ae85f",
-      "ordinal": "TC_0047",
-      "testName": "returns null for null",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "getUserIdFromAuthHeader > returns null for null",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "05448a6f57c76e1f",
-      "ordinal": "TC_0048",
-      "testName": "returns null for ",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "getUserIdFromAuthHeader > returns null for ",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "834ae066a76e5155",
-      "ordinal": "TC_0049",
-      "testName": "returns null for mock-token-1",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "getUserIdFromAuthHeader > returns null for mock-token-1",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "4018cddcef0e7a64",
-      "ordinal": "TC_0050",
-      "testName": "returns null for Bearer abc",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "getUserIdFromAuthHeader > returns null for Bearer abc",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "7975220379c7eef8",
-      "ordinal": "TC_0051",
-      "testName": "returns null for Bearer mock-token-999",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "getUserIdFromAuthHeader > returns null for Bearer mock-token-999",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "82f86da7c42bd325",
-      "ordinal": "TC_0052",
-      "testName": "returns null for Bearer mock-token-1x",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "getUserIdFromAuthHeader > returns null for Bearer mock-token-1x",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "2f9e09998851ef23",
-      "ordinal": "TC_0053",
-      "testName": "returns null for 42",
-      "module": "buildOrder / toOrderSummary / getUserIdFromAuthHeader",
-      "description": "getUserIdFromAuthHeader > returns null for 42",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "server/tests/orders.util.test.js",
-        "suitePath": [
-          "getUserIdFromAuthHeader"
-        ],
-        "sourceFile": "server/utils/orders.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "c19cad737ec94248",
-      "ordinal": "TC_0054",
-      "testName": "is hidden for guests",
-      "module": "App navbar",
-      "description": "navbar My Orders link > is hidden for guests",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/AppNav.test.jsx",
-        "suitePath": [
-          "navbar My Orders link"
-        ],
-        "sourceFile": "client/src/App.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "63a9d9ded0102b5e",
-      "ordinal": "TC_0055",
-      "testName": "is shown when logged in",
-      "module": "App navbar",
-      "description": "navbar My Orders link > is shown when logged in",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/AppNav.test.jsx",
-        "suitePath": [
-          "navbar My Orders link"
-        ],
-        "sourceFile": "client/src/App.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "ee880fc8ca51275e",
-      "ordinal": "TC_0056",
-      "testName": "warns guests that the order will not be saved (AC3)",
-      "module": "Checkout",
-      "description": "Checkout order history integration > warns guests that the order will not be saved (AC3)",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/Checkout.test.jsx",
-        "suitePath": [
-          "Checkout order history integration"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
+        "sourceFile": "client/src/pages/ProductDetail.jsx"
       },
       "tags": [
         "AC3"
       ],
       "caseType": "unit",
-      "storyId": "SHOP-ST-012"
+      "storyId": "SHOP-ST-002"
     },
     {
-      "testKey": "73f0f340e7bd2d66",
-      "ordinal": "TC_0057",
-      "testName": "hides the guest notice when logged in",
-      "module": "Checkout",
-      "description": "Checkout order history integration > hides the guest notice when logged in",
+      "testKey": "a0f2dfbc7bfbcd3f",
+      "ordinal": "TC_0031",
+      "testName": "shows image, name and price for each saved product (AC4)",
+      "module": "Wishlist page",
+      "description": "Wishlist page > shows image, name and price for each saved product (AC4)",
       "testSource": {
         "mode": "inline",
-        "testFile": "client/src/tests/Checkout.test.jsx",
+        "testFile": "client/src/tests/pages/Wishlist.test.jsx",
         "suitePath": [
-          "Checkout order history integration"
+          "Wishlist page"
         ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "f6dd2ac211e05a08",
-      "ordinal": "TC_0058",
-      "testName": "links to the saved order after a logged-in checkout",
-      "module": "Checkout",
-      "description": "Checkout order history integration > links to the saved order after a logged-in checkout",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/Checkout.test.jsx",
-        "suitePath": [
-          "Checkout order history integration"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "fd9796a83be067e7",
-      "ordinal": "TC_0059",
-      "testName": "does not link to order history after a guest checkout",
-      "module": "Checkout",
-      "description": "Checkout order history integration > does not link to order history after a guest checkout",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/Checkout.test.jsx",
-        "suitePath": [
-          "Checkout order history integration"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "42456579d0e1ca9b",
-      "ordinal": "TC_0060",
-      "testName": "shows a required-field error when checkout-name is empty",
-      "module": "Checkout / OrderDetail",
-      "description": "Checkout form validation > shows a required-field error when checkout-name is empty",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
-        "suitePath": [
-          "Checkout form validation"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "3953706a51f9ecc4",
-      "ordinal": "TC_0061",
-      "testName": "shows a required-field error when checkout-country is empty",
-      "module": "Checkout / OrderDetail",
-      "description": "Checkout form validation > shows a required-field error when checkout-country is empty",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
-        "suitePath": [
-          "Checkout form validation"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "3c17fe507e810377",
-      "ordinal": "TC_0062",
-      "testName": "shows a required-field error when checkout-city is empty",
-      "module": "Checkout / OrderDetail",
-      "description": "Checkout form validation > shows a required-field error when checkout-city is empty",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
-        "suitePath": [
-          "Checkout form validation"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "d1b2f56ba2416040",
-      "ordinal": "TC_0063",
-      "testName": "shows a required-field error when checkout-card is empty",
-      "module": "Checkout / OrderDetail",
-      "description": "Checkout form validation > shows a required-field error when checkout-card is empty",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
-        "suitePath": [
-          "Checkout form validation"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "6610be8261c54555",
-      "ordinal": "TC_0064",
-      "testName": "shows a required-field error when checkout-month is empty",
-      "module": "Checkout / OrderDetail",
-      "description": "Checkout form validation > shows a required-field error when checkout-month is empty",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
-        "suitePath": [
-          "Checkout form validation"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "7b5a8c796e48fb8b",
-      "ordinal": "TC_0065",
-      "testName": "shows a required-field error when checkout-year is empty",
-      "module": "Checkout / OrderDetail",
-      "description": "Checkout form validation > shows a required-field error when checkout-year is empty",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
-        "suitePath": [
-          "Checkout form validation"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "32c9fa8cc06258a9",
-      "ordinal": "TC_0066",
-      "testName": "rejects card number 12345678901 as not 12-19 digits",
-      "module": "Checkout / OrderDetail",
-      "description": "Checkout form validation > rejects card number 12345678901 as not 12-19 digits",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
-        "suitePath": [
-          "Checkout form validation"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "922164c7b452016c",
-      "ordinal": "TC_0067",
-      "testName": "rejects card number 12345678901234567890 as not 12-19 digits",
-      "module": "Checkout / OrderDetail",
-      "description": "Checkout form validation > rejects card number 12345678901234567890 as not 12-19 digits",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
-        "suitePath": [
-          "Checkout form validation"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "8047182fcd033e22",
-      "ordinal": "TC_0068",
-      "testName": "rejects card number 4111abcd11111111 as not 12-19 digits",
-      "module": "Checkout / OrderDetail",
-      "description": "Checkout form validation > rejects card number 4111abcd11111111 as not 12-19 digits",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
-        "suitePath": [
-          "Checkout form validation"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "e2ff7b40bd2a7934",
-      "ordinal": "TC_0069",
-      "testName": "accepts a card number with spaces",
-      "module": "Checkout / OrderDetail",
-      "description": "Checkout form validation > accepts a card number with spaces",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
-        "suitePath": [
-          "Checkout form validation"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "340376616c8e877e",
-      "ordinal": "TC_0070",
-      "testName": "shows the server error when checkout fails",
-      "module": "Checkout / OrderDetail",
-      "description": "Checkout form validation > shows the server error when checkout fails",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
-        "suitePath": [
-          "Checkout form validation"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "d16f857c6a069a72",
-      "ordinal": "TC_0071",
-      "testName": "shows the discount without a coupon label when no coupon code is stored",
-      "module": "Checkout / OrderDetail",
-      "description": "OrderDetail discount line > shows the discount without a coupon label when no coupon code is stored",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
-        "suitePath": [
-          "OrderDetail discount line"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "4ab7e97eca87d005",
-      "ordinal": "TC_0072",
-      "testName": "hides the discount line when the discount is zero",
-      "module": "Checkout / OrderDetail",
-      "description": "OrderDetail discount line > hides the discount line when the discount is zero",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/CheckoutValidation.test.jsx",
-        "suitePath": [
-          "OrderDetail discount line"
-        ],
-        "sourceFile": "client/src/pages/Checkout.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "6bee25e000eec5c5",
-      "ordinal": "TC_0073",
-      "testName": "formats a timestamp as a readable date",
-      "module": "formatOrderDate / formatMoney / itemCountLabel",
-      "description": "formatOrderDate > formats a timestamp as a readable date",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/orderFormat.test.js",
-        "suitePath": [
-          "formatOrderDate"
-        ],
-        "sourceFile": "client/src/utils/orderFormat.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "209aaa886c6703cd",
-      "ordinal": "TC_0074",
-      "testName": "returns empty string for invalid input",
-      "module": "formatOrderDate / formatMoney / itemCountLabel",
-      "description": "formatOrderDate > returns empty string for invalid input",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/orderFormat.test.js",
-        "suitePath": [
-          "formatOrderDate"
-        ],
-        "sourceFile": "client/src/utils/orderFormat.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "6e429aa86426fb7f",
-      "ordinal": "TC_0075",
-      "testName": "formats 5 as $5.00",
-      "module": "formatOrderDate / formatMoney / itemCountLabel",
-      "description": "formatMoney > formats 5 as $5.00",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/orderFormat.test.js",
-        "suitePath": [
-          "formatMoney"
-        ],
-        "sourceFile": "client/src/utils/orderFormat.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "989371b277d55c13",
-      "ordinal": "TC_0076",
-      "testName": "formats 19.9 as $19.90",
-      "module": "formatOrderDate / formatMoney / itemCountLabel",
-      "description": "formatMoney > formats 19.9 as $19.90",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/orderFormat.test.js",
-        "suitePath": [
-          "formatMoney"
-        ],
-        "sourceFile": "client/src/utils/orderFormat.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "09f32446174a9e65",
-      "ordinal": "TC_0077",
-      "testName": "formats 12.5 as $12.50",
-      "module": "formatOrderDate / formatMoney / itemCountLabel",
-      "description": "formatMoney > formats 12.5 as $12.50",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/orderFormat.test.js",
-        "suitePath": [
-          "formatMoney"
-        ],
-        "sourceFile": "client/src/utils/orderFormat.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "936114ad5f113159",
-      "ordinal": "TC_0078",
-      "testName": "formats 0 as $0.00",
-      "module": "formatOrderDate / formatMoney / itemCountLabel",
-      "description": "formatMoney > formats 0 as $0.00",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/orderFormat.test.js",
-        "suitePath": [
-          "formatMoney"
-        ],
-        "sourceFile": "client/src/utils/orderFormat.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "489be56229d0c242",
-      "ordinal": "TC_0079",
-      "testName": "formats undefined as $0.00",
-      "module": "formatOrderDate / formatMoney / itemCountLabel",
-      "description": "formatMoney > formats undefined as $0.00",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/orderFormat.test.js",
-        "suitePath": [
-          "formatMoney"
-        ],
-        "sourceFile": "client/src/utils/orderFormat.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "74106f2650b2cce3",
-      "ordinal": "TC_0080",
-      "testName": "formats null as $0.00",
-      "module": "formatOrderDate / formatMoney / itemCountLabel",
-      "description": "formatMoney > formats null as $0.00",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/orderFormat.test.js",
-        "suitePath": [
-          "formatMoney"
-        ],
-        "sourceFile": "client/src/utils/orderFormat.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "7d87b14868710d91",
-      "ordinal": "TC_0081",
-      "testName": "pluralises",
-      "module": "formatOrderDate / formatMoney / itemCountLabel",
-      "description": "itemCountLabel > pluralises",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/orderFormat.test.js",
-        "suitePath": [
-          "itemCountLabel"
-        ],
-        "sourceFile": "client/src/utils/orderFormat.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "e6614889c8bd43bb",
-      "ordinal": "TC_0082",
-      "testName": "redirects to login when logged out",
-      "module": "Orders / OrderDetail",
-      "description": "Orders list page > redirects to login when logged out",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/Orders.test.jsx",
-        "suitePath": [
-          "Orders list page"
-        ],
-        "sourceFile": "client/src/pages/Orders.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "37f243c20456e450",
-      "ordinal": "TC_0083",
-      "testName": "shows a loading state then orders in API order with id, date, count and total (AC1)",
-      "module": "Orders / OrderDetail",
-      "description": "Orders list page > shows a loading state then orders in API order with id, date, count and total (AC1)",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/Orders.test.jsx",
-        "suitePath": [
-          "Orders list page"
-        ],
-        "sourceFile": "client/src/pages/Orders.jsx"
-      },
-      "tags": [
-        "AC1"
-      ],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "633a4095b6420884",
-      "ordinal": "TC_0084",
-      "testName": "shows an empty state, not an error, when there are no orders (AC4)",
-      "module": "Orders / OrderDetail",
-      "description": "Orders list page > shows an empty state, not an error, when there are no orders (AC4)",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/Orders.test.jsx",
-        "suitePath": [
-          "Orders list page"
-        ],
-        "sourceFile": "client/src/pages/Orders.jsx"
+        "sourceFile": "client/src/pages/Wishlist.jsx"
       },
       "tags": [
         "AC4"
       ],
       "caseType": "unit",
-      "storyId": "SHOP-ST-012"
+      "storyId": "SHOP-ST-002"
     },
     {
-      "testKey": "4e32d5d7ebd518f5",
-      "ordinal": "TC_0085",
-      "testName": "shows an error when the request fails",
-      "module": "Orders / OrderDetail",
-      "description": "Orders list page > shows an error when the request fails",
+      "testKey": "bccb311799980771",
+      "ordinal": "TC_0032",
+      "testName": "shows the empty message and no list for an empty wishlist (AC5)",
+      "module": "Wishlist page",
+      "description": "Wishlist page > shows the empty message and no list for an empty wishlist (AC5)",
       "testSource": {
         "mode": "inline",
-        "testFile": "client/src/tests/Orders.test.jsx",
+        "testFile": "client/src/tests/pages/Wishlist.test.jsx",
         "suitePath": [
-          "Orders list page"
+          "Wishlist page"
         ],
-        "sourceFile": "client/src/pages/Orders.jsx"
+        "sourceFile": "client/src/pages/Wishlist.jsx"
+      },
+      "tags": [
+        "AC5"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "aa41aecab5fad040",
+      "ordinal": "TC_0033",
+      "testName": "shows a loading message while the wishlist is pending",
+      "module": "Wishlist page",
+      "description": "Wishlist page > shows a loading message while the wishlist is pending",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/pages/Wishlist.test.jsx",
+        "suitePath": [
+          "Wishlist page"
+        ],
+        "sourceFile": "client/src/pages/Wishlist.jsx"
       },
       "tags": [],
       "caseType": "unit",
-      "storyId": "SHOP-ST-012"
+      "storyId": "SHOP-ST-002"
     },
     {
-      "testKey": "b0af3ab0e9de8185",
-      "ordinal": "TC_0086",
-      "testName": "opens the order detail when a row is clicked (AC2)",
-      "module": "Orders / OrderDetail",
-      "description": "Orders list page > opens the order detail when a row is clicked (AC2)",
+      "testKey": "6a9d23d9a6d16005",
+      "ordinal": "TC_0034",
+      "testName": "shows the error instead of loading when the wishlist cannot be fetched",
+      "module": "Wishlist page",
+      "description": "Wishlist page > shows the error instead of loading when the wishlist cannot be fetched",
       "testSource": {
         "mode": "inline",
-        "testFile": "client/src/tests/Orders.test.jsx",
+        "testFile": "client/src/tests/pages/Wishlist.test.jsx",
         "suitePath": [
-          "Orders list page"
+          "Wishlist page"
         ],
-        "sourceFile": "client/src/pages/Orders.jsx"
+        "sourceFile": "client/src/pages/Wishlist.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "3bc4a682b0b20e05",
+      "ordinal": "TC_0035",
+      "testName": "move to cart adds quantity 1, removes the item and updates the badge (AC6)",
+      "module": "Wishlist page",
+      "description": "Wishlist page > move to cart adds quantity 1, removes the item and updates the badge (AC6)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/pages/Wishlist.test.jsx",
+        "suitePath": [
+          "Wishlist page"
+        ],
+        "sourceFile": "client/src/pages/Wishlist.jsx"
+      },
+      "tags": [
+        "AC6"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "f2e130a54276385a",
+      "ordinal": "TC_0036",
+      "testName": "keeps the item when move to cart cannot add it to the cart",
+      "module": "Wishlist page",
+      "description": "Wishlist page > keeps the item when move to cart cannot add it to the cart",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/pages/Wishlist.test.jsx",
+        "suitePath": [
+          "Wishlist page"
+        ],
+        "sourceFile": "client/src/pages/Wishlist.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "73242aa9c086b023",
+      "ordinal": "TC_0037",
+      "testName": "shows an error when the item cannot be removed after moving to cart",
+      "module": "Wishlist page",
+      "description": "Wishlist page > shows an error when the item cannot be removed after moving to cart",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/pages/Wishlist.test.jsx",
+        "suitePath": [
+          "Wishlist page"
+        ],
+        "sourceFile": "client/src/pages/Wishlist.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "5a0a5a27d024d919",
+      "ordinal": "TC_0038",
+      "testName": "remove drops the item and leaves the cart alone (AC7)",
+      "module": "Wishlist page",
+      "description": "Wishlist page > remove drops the item and leaves the cart alone (AC7)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/pages/Wishlist.test.jsx",
+        "suitePath": [
+          "Wishlist page"
+        ],
+        "sourceFile": "client/src/pages/Wishlist.jsx"
+      },
+      "tags": [
+        "AC7"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "ca96471aa64e3d9f",
+      "ordinal": "TC_0039",
+      "testName": "keeps the item and shows an error when remove fails",
+      "module": "Wishlist page",
+      "description": "Wishlist page > keeps the item and shows an error when remove fails",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/pages/Wishlist.test.jsx",
+        "suitePath": [
+          "Wishlist page"
+        ],
+        "sourceFile": "client/src/pages/Wishlist.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "a110c2a19fbe06ef",
+      "ordinal": "TC_0040",
+      "testName": "disables every action button while a request is pending",
+      "module": "Wishlist page",
+      "description": "Wishlist page > disables every action button while a request is pending",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/pages/Wishlist.test.jsx",
+        "suitePath": [
+          "Wishlist page"
+        ],
+        "sourceFile": "client/src/pages/Wishlist.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "54c9071b2b245946",
+      "ordinal": "TC_0041",
+      "testName": "nav-wishlist links to the wishlist page",
+      "module": "Wishlist page",
+      "description": "Wishlist page > nav-wishlist links to the wishlist page",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/pages/Wishlist.test.jsx",
+        "suitePath": [
+          "Wishlist page"
+        ],
+        "sourceFile": "client/src/App.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "cdcf83c4018a9250",
+      "ordinal": "TC_0042",
+      "testName": "footer-wishlist links to the wishlist page",
+      "module": "Wishlist page",
+      "description": "Wishlist page > footer-wishlist links to the wishlist page",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/pages/Wishlist.test.jsx",
+        "suitePath": [
+          "Wishlist page"
+        ],
+        "sourceFile": "client/src/App.jsx"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "94e4427c1f3aa511",
+      "ordinal": "TC_0043",
+      "testName": "loads the saved product ids on mount",
+      "module": "useWishlist",
+      "description": "useWishlist > loads the saved product ids on mount",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/utils/useWishlist.test.jsx",
+        "suitePath": [
+          "useWishlist"
+        ],
+        "sourceFile": "client/src/utils/useWishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "4d062eba8379ef29",
+      "ordinal": "TC_0044",
+      "testName": "treats every product as unsaved when loading fails",
+      "module": "useWishlist",
+      "description": "useWishlist > treats every product as unsaved when loading fails",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/utils/useWishlist.test.jsx",
+        "suitePath": [
+          "useWishlist"
+        ],
+        "sourceFile": "client/src/utils/useWishlist.js"
+      },
+      "tags": [],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "b5a546577db627f3",
+      "ordinal": "TC_0045",
+      "testName": "toggle adds an unsaved product and announces it (AC1)",
+      "module": "useWishlist",
+      "description": "useWishlist > toggle adds an unsaved product and announces it (AC1)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/utils/useWishlist.test.jsx",
+        "suitePath": [
+          "useWishlist"
+        ],
+        "sourceFile": "client/src/utils/useWishlist.js"
+      },
+      "tags": [
+        "AC1"
+      ],
+      "caseType": "unit",
+      "storyId": "SHOP-ST-002"
+    },
+    {
+      "testKey": "810a472648208343",
+      "ordinal": "TC_0046",
+      "testName": "toggle removes a saved product without a toast (AC2)",
+      "module": "useWishlist",
+      "description": "useWishlist > toggle removes a saved product without a toast (AC2)",
+      "testSource": {
+        "mode": "inline",
+        "testFile": "client/src/tests/utils/useWishlist.test.jsx",
+        "suitePath": [
+          "useWishlist"
+        ],
+        "sourceFile": "client/src/utils/useWishlist.js"
       },
       "tags": [
         "AC2"
       ],
       "caseType": "unit",
-      "storyId": "SHOP-ST-012"
+      "storyId": "SHOP-ST-002"
     },
     {
-      "testKey": "262c3f6b6d8d27fa",
-      "ordinal": "TC_0087",
-      "testName": "shows all line items, discount and total (AC2)",
-      "module": "Orders / OrderDetail",
-      "description": "Order detail page > shows all line items, discount and total (AC2)",
+      "testKey": "5bcbd9c27ab0a1c2",
+      "ordinal": "TC_0047",
+      "testName": "toggle keeps the state and shows an error toast when the request fails",
+      "module": "useWishlist",
+      "description": "useWishlist > toggle keeps the state and shows an error toast when the request fails",
       "testSource": {
         "mode": "inline",
-        "testFile": "client/src/tests/Orders.test.jsx",
+        "testFile": "client/src/tests/utils/useWishlist.test.jsx",
         "suitePath": [
-          "Order detail page"
+          "useWishlist"
         ],
-        "sourceFile": "client/src/pages/Orders.jsx"
-      },
-      "tags": [
-        "AC2"
-      ],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "bef289fb79c43139",
-      "ordinal": "TC_0088",
-      "testName": "hides the discount line when no discount applied",
-      "module": "Orders / OrderDetail",
-      "description": "Order detail page > hides the discount line when no discount applied",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/Orders.test.jsx",
-        "suitePath": [
-          "Order detail page"
-        ],
-        "sourceFile": "client/src/pages/Orders.jsx"
+        "sourceFile": "client/src/utils/useWishlist.js"
       },
       "tags": [],
       "caseType": "unit",
-      "storyId": "SHOP-ST-012"
+      "storyId": "SHOP-ST-002"
     },
     {
-      "testKey": "4dd5db49b9d752cb",
-      "ordinal": "TC_0089",
-      "testName": "shows an error for a missing order",
-      "module": "Orders / OrderDetail",
-      "description": "Order detail page > shows an error for a missing order",
+      "testKey": "4ddefd25ad530d73",
+      "ordinal": "TC_0048",
+      "testName": "ignores a slow initial load that resolves after a toggle",
+      "module": "useWishlist",
+      "description": "useWishlist > ignores a slow initial load that resolves after a toggle",
       "testSource": {
         "mode": "inline",
-        "testFile": "client/src/tests/Orders.test.jsx",
+        "testFile": "client/src/tests/utils/useWishlist.test.jsx",
         "suitePath": [
-          "Order detail page"
+          "useWishlist"
         ],
-        "sourceFile": "client/src/pages/Orders.jsx"
+        "sourceFile": "client/src/utils/useWishlist.js"
       },
       "tags": [],
       "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "fcf1d86a721cb551",
-      "ordinal": "TC_0090",
-      "testName": "sends the bearer token when logged in",
-      "module": "getOrders / getOrder / checkout",
-      "description": "orders API client > sends the bearer token when logged in",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/ordersApi.test.js",
-        "suitePath": [
-          "orders API client"
-        ],
-        "sourceFile": "client/src/api/client.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "614b44db379932f5",
-      "ordinal": "TC_0091",
-      "testName": "omits Authorization for guests",
-      "module": "getOrders / getOrder / checkout",
-      "description": "orders API client > omits Authorization for guests",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/ordersApi.test.js",
-        "suitePath": [
-          "orders API client"
-        ],
-        "sourceFile": "client/src/api/client.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "bed64903c9e45578",
-      "ordinal": "TC_0092",
-      "testName": "encodes the order id in the detail URL",
-      "module": "getOrders / getOrder / checkout",
-      "description": "orders API client > encodes the order id in the detail URL",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/ordersApi.test.js",
-        "suitePath": [
-          "orders API client"
-        ],
-        "sourceFile": "client/src/api/client.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "8cbf106363760c30",
-      "ordinal": "TC_0093",
-      "testName": "attaches the token to checkout so the order is saved",
-      "module": "getOrders / getOrder / checkout",
-      "description": "orders API client > attaches the token to checkout so the order is saved",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/ordersApi.test.js",
-        "suitePath": [
-          "orders API client"
-        ],
-        "sourceFile": "client/src/api/client.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "9a7baeab67b36f16",
-      "ordinal": "TC_0094",
-      "testName": "throws the server error message on failure",
-      "module": "getOrders / getOrder / checkout",
-      "description": "orders API client > throws the server error message on failure",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/ordersApi.test.js",
-        "suitePath": [
-          "orders API client"
-        ],
-        "sourceFile": "client/src/api/client.js"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "019c40abfd9fe383",
-      "ordinal": "TC_0095",
-      "testName": "redirects guests to /login and hides the children",
-      "module": "RequireLogin",
-      "description": "RequireLogin > redirects guests to /login and hides the children",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/RequireLogin.test.jsx",
-        "suitePath": [
-          "RequireLogin"
-        ],
-        "sourceFile": "client/src/components/RequireLogin.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
-    },
-    {
-      "testKey": "36bfba65449d51cf",
-      "ordinal": "TC_0096",
-      "testName": "renders children when a user is stored",
-      "module": "RequireLogin",
-      "description": "RequireLogin > renders children when a user is stored",
-      "testSource": {
-        "mode": "inline",
-        "testFile": "client/src/tests/RequireLogin.test.jsx",
-        "suitePath": [
-          "RequireLogin"
-        ],
-        "sourceFile": "client/src/components/RequireLogin.jsx"
-      },
-      "tags": [],
-      "caseType": "unit",
-      "storyId": "SHOP-ST-012"
+      "storyId": "SHOP-ST-002"
     }
   ],
   "results": [
     {
-      "testKey": "24677ed9c54ac100",
+      "testKey": "7ca2472d098848d9",
       "status": "Passed",
-      "durationMs": 125.42,
+      "durationMs": 148.47,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "5d2dfc3c1b215b61",
+      "testKey": "8f970cdb5ea77b6a",
       "status": "Passed",
-      "durationMs": 31.34,
+      "durationMs": 81.57,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "91fbbb24e25209a4",
+      "testKey": "df8f3f10b6fdfd7c",
       "status": "Passed",
-      "durationMs": 22.51,
+      "durationMs": 66.09,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "7eafee117bd1ca8d",
+      "testKey": "c55e118ff2b69e93",
       "status": "Passed",
-      "durationMs": 95.75,
+      "durationMs": 141.75,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "99f6ea57eee6b97a",
+      "testKey": "6a420f54187ca7a6",
       "status": "Passed",
-      "durationMs": 56.3,
+      "durationMs": 24.37,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "9d7d2c9ae28d390a",
+      "testKey": "add1f8af7987ca39",
       "status": "Passed",
-      "durationMs": 29.5,
+      "durationMs": 64.67,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "68b436690f1a7920",
+      "testKey": "fdc1fa22dc487d17",
       "status": "Passed",
-      "durationMs": 13.86,
+      "durationMs": 49.68,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "0eb10382af14ed56",
+      "testKey": "fd9071c79efdf28a",
       "status": "Passed",
-      "durationMs": 74.41,
+      "durationMs": 40.65,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "3b1da8361590f230",
+      "testKey": "e490e513cf0fa499",
       "status": "Passed",
-      "durationMs": 31.83,
+      "durationMs": 96.99,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "102552e07c3d830f",
+      "testKey": "ca95f12ee5982ee4",
       "status": "Passed",
-      "durationMs": 10.04,
+      "durationMs": 9.47,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "3d8deda9dcb57c5c",
-      "status": "Passed",
-      "durationMs": 11.14,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "1b5bffb491cd8bea",
-      "status": "Passed",
-      "durationMs": 22.47,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "42f46253485870e8",
-      "status": "Passed",
-      "durationMs": 35.47,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "1214e7c0525b1e76",
-      "status": "Passed",
-      "durationMs": 113.23,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "ebab1ab5438b03c5",
-      "status": "Passed",
-      "durationMs": 17.61,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "a5534e6dcf7af614",
-      "status": "Passed",
-      "durationMs": 18.92,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "dcad973d92681001",
-      "status": "Passed",
-      "durationMs": 36.06,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "7567d817b31e8cfb",
-      "status": "Passed",
-      "durationMs": 93.32,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "21b95768a977225a",
-      "status": "Passed",
-      "durationMs": 44.5,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "dd87922264b96e94",
-      "status": "Passed",
-      "durationMs": 41.89,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "04635a4694f53a76",
-      "status": "Passed",
-      "durationMs": 31.13,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "a3aa63d020ee8cf8",
-      "status": "Passed",
-      "durationMs": 20.64,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "ba6ce0a8bf9a798a",
-      "status": "Passed",
-      "durationMs": 20.74,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "80846700a714ca81",
-      "status": "Passed",
-      "durationMs": 68.18,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "e4fff987a69d0b78",
-      "status": "Passed",
-      "durationMs": 16.73,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "9db28a23eb78f800",
-      "status": "Passed",
-      "durationMs": 4.9,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "56333d921114e94b",
-      "status": "Passed",
-      "durationMs": 1.09,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "dc5805ef726290c7",
-      "status": "Passed",
-      "durationMs": 1.7,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "c92b0189fa5e7227",
-      "status": "Passed",
-      "durationMs": 4.17,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "79a596eeb9c5ddab",
-      "status": "Passed",
-      "durationMs": 0.94,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "c674c4b8425e5278",
-      "status": "Passed",
-      "durationMs": 1.21,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "fe2d1a57dbb05e46",
-      "status": "Passed",
-      "durationMs": 0.91,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "91f212fe6a89e6ae",
-      "status": "Passed",
-      "durationMs": 1.15,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "7d599e977ccdb823",
-      "status": "Passed",
-      "durationMs": 0.48,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "4b8b7d1fadd657ac",
-      "status": "Passed",
-      "durationMs": 0.44,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "1b68ddd1bc6fd3aa",
-      "status": "Passed",
-      "durationMs": 0.48,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "3c66877dbf13d156",
-      "status": "Passed",
-      "durationMs": 0.48,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "a7d4ebd2b0f0025c",
-      "status": "Passed",
-      "durationMs": 10.92,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "300e3c040424b20d",
-      "status": "Passed",
-      "durationMs": 1.54,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "40feaaa93e90a576",
-      "status": "Passed",
-      "durationMs": 13.39,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "a23d18ce523a6e75",
-      "status": "Passed",
-      "durationMs": 1.79,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "8ec8c69cfced5857",
-      "status": "Passed",
-      "durationMs": 1.08,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "dca483e7d210e186",
-      "status": "Passed",
-      "durationMs": 1.03,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "92aa61bc5a2f394a",
-      "status": "Passed",
-      "durationMs": 1.48,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "332c1b31fd2bf062",
-      "status": "Passed",
-      "durationMs": 1.75,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "f15a2ee219e2c70a",
+      "testKey": "d30fdce248d01171",
       "status": "Passed",
       "durationMs": 0.79,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "bc271820b16ae85f",
+      "testKey": "4f7fbdc429eabcad",
       "status": "Passed",
-      "durationMs": 0.54,
+      "durationMs": 5.68,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "05448a6f57c76e1f",
+      "testKey": "2fc5fabb756f7b1c",
       "status": "Passed",
-      "durationMs": 1.09,
+      "durationMs": 1.1,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "834ae066a76e5155",
-      "status": "Passed",
-      "durationMs": 0.75,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "4018cddcef0e7a64",
-      "status": "Passed",
-      "durationMs": 0.7,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "7975220379c7eef8",
-      "status": "Passed",
-      "durationMs": 1.77,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "82f86da7c42bd325",
+      "testKey": "4ffd19e58e08be88",
       "status": "Passed",
       "durationMs": 0.65,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "2f9e09998851ef23",
-      "status": "Passed",
-      "durationMs": 1.08,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "c19cad737ec94248",
-      "status": "Passed",
-      "durationMs": 255.83,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "63a9d9ded0102b5e",
-      "status": "Passed",
-      "durationMs": 45.73,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "ee880fc8ca51275e",
-      "status": "Passed",
-      "durationMs": 188.19,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "73f0f340e7bd2d66",
-      "status": "Passed",
-      "durationMs": 28.12,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "f6dd2ac211e05a08",
-      "status": "Passed",
-      "durationMs": 1620.82,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "fd9796a83be067e7",
-      "status": "Passed",
-      "durationMs": 962.96,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "42456579d0e1ca9b",
-      "status": "Passed",
-      "durationMs": 1522.14,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "3953706a51f9ecc4",
-      "status": "Passed",
-      "durationMs": 897.12,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "3c17fe507e810377",
-      "status": "Passed",
-      "durationMs": 856.62,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "d1b2f56ba2416040",
-      "status": "Passed",
-      "durationMs": 645.75,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "6610be8261c54555",
-      "status": "Passed",
-      "durationMs": 761.69,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "7b5a8c796e48fb8b",
-      "status": "Passed",
-      "durationMs": 562.51,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "32c9fa8cc06258a9",
-      "status": "Passed",
-      "durationMs": 745.92,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "922164c7b452016c",
-      "status": "Passed",
-      "durationMs": 767.56,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "8047182fcd033e22",
-      "status": "Passed",
-      "durationMs": 904.58,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "e2ff7b40bd2a7934",
-      "status": "Passed",
-      "durationMs": 839.01,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "340376616c8e877e",
-      "status": "Passed",
-      "durationMs": 881.58,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "d16f857c6a069a72",
-      "status": "Passed",
-      "durationMs": 116.13,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "4ab7e97eca87d005",
-      "status": "Passed",
-      "durationMs": 20.26,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "6bee25e000eec5c5",
-      "status": "Passed",
-      "durationMs": 101.77,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "209aaa886c6703cd",
-      "status": "Passed",
-      "durationMs": 1.15,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "6e429aa86426fb7f",
-      "status": "Passed",
-      "durationMs": 1.01,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "989371b277d55c13",
-      "status": "Passed",
-      "durationMs": 0.6,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "09f32446174a9e65",
-      "status": "Passed",
-      "durationMs": 0.55,
-      "retries": 0,
-      "flaky": false
-    },
-    {
-      "testKey": "936114ad5f113159",
+      "testKey": "7fbd5891eb7e3531",
       "status": "Passed",
       "durationMs": 0.5,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "489be56229d0c242",
+      "testKey": "a5c65dede74becf1",
       "status": "Passed",
-      "durationMs": 0.47,
+      "durationMs": 0.65,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "74106f2650b2cce3",
+      "testKey": "0c5af3a0f1d3dc0c",
       "status": "Passed",
       "durationMs": 0.64,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "7d87b14868710d91",
+      "testKey": "c22d68e378638745",
       "status": "Passed",
-      "durationMs": 1.18,
+      "durationMs": 1.1,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "e6614889c8bd43bb",
+      "testKey": "0d1c24b378bf7369",
       "status": "Passed",
-      "durationMs": 159.23,
+      "durationMs": 0.45,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "37f243c20456e450",
+      "testKey": "78057b718db7f1c2",
       "status": "Passed",
-      "durationMs": 146.62,
+      "durationMs": 0.4,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "633a4095b6420884",
+      "testKey": "f320e80d04ee1d66",
       "status": "Passed",
-      "durationMs": 20.61,
+      "durationMs": 0.92,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "4e32d5d7ebd518f5",
+      "testKey": "fc9d3631c68db1e6",
       "status": "Passed",
-      "durationMs": 14.76,
+      "durationMs": 0.34,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "b0af3ab0e9de8185",
+      "testKey": "f03c72055d13500d",
       "status": "Passed",
-      "durationMs": 531.96,
+      "durationMs": 0.69,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "262c3f6b6d8d27fa",
+      "testKey": "a18b93a79f88f440",
       "status": "Passed",
-      "durationMs": 28.69,
+      "durationMs": 25.35,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "bef289fb79c43139",
+      "testKey": "cfc74b842cd95774",
       "status": "Passed",
-      "durationMs": 24.67,
+      "durationMs": 5.91,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "4dd5db49b9d752cb",
+      "testKey": "0794673e5d751b6a",
       "status": "Passed",
-      "durationMs": 17.62,
+      "durationMs": 1.1,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "fcf1d86a721cb551",
+      "testKey": "146c3be085bd7024",
       "status": "Passed",
-      "durationMs": 10.68,
+      "durationMs": 14.55,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "614b44db379932f5",
+      "testKey": "15d611b77c288d83",
       "status": "Passed",
-      "durationMs": 1.35,
+      "durationMs": 555.77,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "bed64903c9e45578",
+      "testKey": "62ead074b5c691e8",
       "status": "Passed",
-      "durationMs": 1.08,
+      "durationMs": 189.73,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "8cbf106363760c30",
+      "testKey": "09d9e9a4c5576b53",
       "status": "Passed",
-      "durationMs": 4.56,
+      "durationMs": 417.47,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "9a7baeab67b36f16",
+      "testKey": "a0f2dfbc7bfbcd3f",
       "status": "Passed",
-      "durationMs": 8.5,
+      "durationMs": 1763.46,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "019c40abfd9fe383",
+      "testKey": "bccb311799980771",
       "status": "Passed",
-      "durationMs": 179.56,
+      "durationMs": 167.36,
       "retries": 0,
       "flaky": false
     },
     {
-      "testKey": "36bfba65449d51cf",
+      "testKey": "aa41aecab5fad040",
       "status": "Passed",
-      "durationMs": 10.76,
+      "durationMs": 101.17,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "6a9d23d9a6d16005",
+      "status": "Passed",
+      "durationMs": 190.37,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "3bc4a682b0b20e05",
+      "status": "Passed",
+      "durationMs": 285.84,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "f2e130a54276385a",
+      "status": "Passed",
+      "durationMs": 241.84,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "73242aa9c086b023",
+      "status": "Passed",
+      "durationMs": 217.55,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "5a0a5a27d024d919",
+      "status": "Passed",
+      "durationMs": 166.73,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "ca96471aa64e3d9f",
+      "status": "Passed",
+      "durationMs": 229.74,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "a110c2a19fbe06ef",
+      "status": "Passed",
+      "durationMs": 158.05,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "54c9071b2b245946",
+      "status": "Passed",
+      "durationMs": 126.21,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "cdcf83c4018a9250",
+      "status": "Passed",
+      "durationMs": 101,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "94e4427c1f3aa511",
+      "status": "Passed",
+      "durationMs": 135.85,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "4d062eba8379ef29",
+      "status": "Passed",
+      "durationMs": 14.32,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "b5a546577db627f3",
+      "status": "Passed",
+      "durationMs": 32.95,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "810a472648208343",
+      "status": "Passed",
+      "durationMs": 70.78,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "5bcbd9c27ab0a1c2",
+      "status": "Passed",
+      "durationMs": 15.98,
+      "retries": 0,
+      "flaky": false
+    },
+    {
+      "testKey": "4ddefd25ad530d73",
+      "status": "Passed",
+      "durationMs": 11.49,
       "retries": 0,
       "flaky": false
     }
   ],
   "totals": {
-    "tests": 96,
-    "passed": 96,
+    "tests": 48,
+    "passed": 48,
     "failed": 0,
     "skipped": 0,
-    "developer": 83,
-    "agent": 13
+    "developer": 0,
+    "agent": 48
   },
   "coverage": {
     "server": {
-      "server/data/orders.js": {
+      "server/app.js": {
+        "lines": 90,
+        "statements": 90,
+        "functions": 0,
+        "branches": 100
+      },
+      "server/routes/wishlist.js": {
         "lines": 100,
         "statements": 100,
         "functions": 100,
-        "branches": 100
+        "branches": 66.66
       },
-      "server/routes/cart.js": {
-        "lines": 74.41,
-        "statements": 75,
-        "functions": 62.5,
-        "branches": 68.75
-      },
-      "server/routes/orders.js": {
-        "lines": 100,
-        "statements": 100,
-        "functions": 100,
-        "branches": 100
-      },
-      "server/utils/auth.js": {
-        "lines": 100,
-        "statements": 100,
-        "functions": 100,
-        "branches": 100
-      },
-      "server/utils/orders.js": {
+      "server/utils/wishlist.js": {
         "lines": 100,
         "statements": 100,
         "functions": 100,
@@ -2474,41 +1276,41 @@
     "client": {
       "client/src/App.jsx": {
         "lines": 91.66,
-        "statements": 82.14,
-        "functions": 55.55,
-        "branches": 71.42
+        "statements": 89.28,
+        "functions": 77.77,
+        "branches": 85.71
       },
       "client/src/api/client.js": {
-        "lines": 78.26,
-        "statements": 74.07,
-        "functions": 36.36,
-        "branches": 60
+        "lines": 94.28,
+        "statements": 95.12,
+        "functions": 88.88,
+        "branches": 100
       },
-      "client/src/components/RequireLogin.jsx": {
+      "client/src/components/Footer.jsx": {
         "lines": 100,
         "statements": 100,
         "functions": 100,
         "branches": 100
       },
-      "client/src/pages/Checkout.jsx": {
+      "client/src/pages/Home.jsx": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 95
+      },
+      "client/src/pages/ProductDetail.jsx": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 83.33
+      },
+      "client/src/pages/Wishlist.jsx": {
         "lines": 100,
         "statements": 100,
         "functions": 100,
         "branches": 100
       },
-      "client/src/pages/OrderDetail.jsx": {
-        "lines": 100,
-        "statements": 100,
-        "functions": 100,
-        "branches": 100
-      },
-      "client/src/pages/Orders.jsx": {
-        "lines": 100,
-        "statements": 100,
-        "functions": 100,
-        "branches": 100
-      },
-      "client/src/utils/orderFormat.js": {
+      "client/src/utils/useWishlist.js": {
         "lines": 100,
         "statements": 100,
         "functions": 100,
@@ -2518,37 +1320,24 @@
   },
   "quality": [
     {
-      "file": "server/routes/cart.js",
-      "lines": "66-86",
-      "finding": "checkout handler: several branches (empty cart, try/catch, guest vs user) but readable; no issue"
+      "file": "client/src/pages/Wishlist.jsx",
+      "lines": "35-41",
+      "finding": "moveToCart is two calls: if the removal fails after the cart add, the item stays listed and a retry adds it to the cart again"
     },
     {
-      "file": "server/data/orders.js",
-      "lines": "10-14",
-      "finding": "getOrdersByUser tie-break calls orders.indexOf inside the sort comparator (O(n^2)); acceptable for an in-memory demo store",
-      "issue": true
+      "file": "client/src/utils/useWishlist.js",
+      "lines": "26-37",
+      "finding": "toggle has no in-flight guard, so rapid clicks send repeated requests"
     },
     {
-      "file": "server/utils/orders.js, server/utils/auth.js, server/routes/orders.js",
-      "lines": "all",
+      "file": "server/routes/wishlist.js",
+      "lines": "7",
+      "finding": "per-session map grows without limit (same in-memory pattern as the cart)"
+    },
+    {
+      "file": "server/utils/wishlist.js",
+      "lines": "1-18",
       "finding": "clean"
-    },
-    {
-      "file": "client/src/pages/Checkout.jsx",
-      "lines": "25-45",
-      "finding": "handleCheckout is clean; confirmation prints raw `$${order.total}` instead of formatMoney, so 90.5 renders as $90.5",
-      "issue": true
-    },
-    {
-      "file": "client/src/pages/OrderDetail.jsx",
-      "lines": "11-15",
-      "finding": "effect has no cancellation; a late response for a previous orderId could overwrite state (minor reliability risk)",
-      "issue": true
-    },
-    {
-      "file": "client/src/pages/Orders.jsx, client/src/api/client.js, client/src/utils/orderFormat.js, client/src/components/RequireLogin.jsx",
-      "lines": "all",
-      "finding": "clean; no duplicated blocks across sibling files"
     }
   ]
 }
